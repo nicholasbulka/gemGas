@@ -1,0 +1,799 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black,citecolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\slfn}{\operatorname{sl}}
+
+\title{\textbf{The Absolute Shtuka Multiplicity Frontier}\\[4pt]
+\large Lemniscatic Two-Leg Modifications, Unit-Circle CM Tori,\\
+and Borger's $\F_1$ ($\Lambda$-Ring) Lift of Lambert $W$}
+\author{Interim Project Report --- \texttt{geminiLean / ShtukaMultiplicity}\\
+\small Placeholder-Free Lean 4.27 Formalization Built on \texttt{F1.ThetaLinkModel} and \texttt{Mathlib}}
+\date{December 15, 2026}
+
+\begin{document}
+\sloppy
+\hbadness=10000
+\maketitle
+
+\begin{abstract}
+This interim report documents the current mathematical and formal Lean~4.27 status of the
+intrinsic \emph{Absolute Shtuka} program for the Hurwitz-decomposed Gaussian Dedekind zeta
+function $\zeta_{\Q(i)}(s) = \zeta(s)\,\beta(s) = \zeta(0,s)\cdot 4^{-s}\bigl(\zeta(\tfrac{1}{4},s)
+- \zeta(\tfrac{3}{4},s)\bigr)$. Following the December~14 architectural pivot (commit
+\texttt{2d282f3}), the active frontier is formulated entirely in native Absolute Shtuka, complex-multiplication
+(CM) period-torus, rooted-tree, and Borger $\F_1$ ($\Lambda$-ring) terms, with zero
+arithmetic-tensor network vocabulary and zero external auxiliary-radix-$q$ constructions.
+We summarize all unconditionally proved theorems across the sixteen RH/multiplicity active-frontier
+Lean~4.27 modules (193 audited RH/multiplicity declarations; 24 active-frontier modules total in
+\texttt{ShtukaMultiplicity/} including the seven companion rank-2 parallax BSD modules and the
+twin-prime martingale comparator), including the unconditional discharge of both the
+coupled Dedekind--Hurwitz ($\zeta_{\Q(i)} = \zeta\cdot\beta$) and decoupled standalone $\beta$-GRH
+and $\zeta$-RH prime-oscillation reductions, the closed-form $X$-axis conjugate-symmetric two-leg
+simplex determinant with simultaneous all-odd-primes CM $\Lambda$-ring divisibility, native
+CM-isogeny radix $q = \Norm(\alpha)$ $m$-th power sharing, the systematic four-route horizontal
+multiplicity comparison (identifying $b_{(p+1)/2}(X) \in \Z[X]$ as a global bounded-$[0,1]$ CM
+Frobenius lift, proving unconditional noncommutative fast/slow Belyi--Beta window elimination with
+zero commutativity hypothesis, and proving Atkinson--Spitzer 3-window decreasing slope factorization
+uniqueness and one-slot cancellation), the assembled CM-shtuka carry-tower multiplicity engine
+(unit-free $\Z[i]$ $\alpha^j$-rounding $\|r\|_{\C} \le q^{j/2}/\sqrt{2}$, dual-modulus
+keep/correction auxiliary-shift \& one-slot window annihilation, Legendre--Fenchel exponential
+binomial activation decay, and shared-carry $H$-vs.-$J$ reducers), the \textbf{unconditional
+discharge of Input~1 (Scale-Shell Extraction)} via Landau's non-negative Mellin real-axis propagation
+and $(q^w - 1)$ double-pole cancellation---paired with a formal GRH non-vacuity sandwich---and the
+\textbf{first-principles Input~2 submodular Arakelov, residue-tower, Hall unfolding, and three-stage
+Frobenius cascade engines} ($\Z/q^j\Z \simeq \Z[i]/(\alpha^j)$, characteristic-independent zero-share
+rank $= |G|$, rectangular Hermitian Gram--Hadamard + Cauchy--Binet minor filtration, closed-form
+aperture $\Delta = \tfrac{1}{2}(\tfrac{3}{\sqrt{10}}-\tfrac{2}{\sqrt{5}}) > \tfrac{1}{38}$, Hall
+full-row-rank $A(\sigma_v A)^{\mathsf{T}} = v v^{\mathsf{T}}$ matchings, convex carry extrapolation,
+three-share $\Z[i]$ carry box entropy, and $O((m\ln m)^{-1})$ three-stage cascade suppression).
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+\section{Where Are We Now? Executive Status Map}
+
+The five-piece arithmetic blueprint for eliminating off-line zeros of
+$\zeta_{\Q(i)}(s) = \zeta(s)\,\beta(s)$ in the right half-strip $\tfrac{1}{2} < \Rea s < 1$ maps
+directly onto the Absolute Shtuka associated to the comparison morphism
+\[
+  g(z) \;=\; \frac{e^z}{z}, \qquad F(z) \;=\; \frac{1}{g(z)} \;=\; z\,e^{-z},
+\]
+and its double cover branched at the special values $\{0, \infty, 1, -1\}$, the lemniscatic CM
+elliptic curve $E : v^2 = u^3 - u$ ($j = 1728$, $\operatorname{End}(E) \cong \Z[i]$).
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\toprule
+\textbf{Blueprint Piece} & \textbf{Native Home in the Absolute Shtuka} & \textbf{Lean~4.27 Status} & \textbf{Primary Module} \\
+\midrule
+1. Adelic / Arakelov conservation law &
+  Product-formula slope bound $\sum_{p \in S} v_p(|\Norm(\gamma)|)\ln p \le 2\ln\|\gamma\|_{\C}$
+  on $\Z[i] \setminus \{0\}$ &
+  \textbf{Proved} &
+  \texttt{PolyaLambda\-Ring\-Multiplicity} \\
+2. Prime placement \& two-leg shtuka &
+  Bottom-edge point $P_p = (u_p, v_p)$ at $a_p = \frac{\ln p}{p-1}$ ($g(a_p) = g(p a_p)$);
+  two legs $(O, P_p)$ with $(\bar{\pi}-1)Q = P_p$ on $\C/\Z[i]$ &
+  \textbf{Proved} &
+  \texttt{Lemniscate\-Prime\-Placement}, \texttt{CayleyTree\-TwoLeg} \\
+3. Inert-prime $O(1/p)$ slope \& CM dichotomy &
+  Unit-circle CM selection ($\lambda = -1$, $\Gamma(\tfrac{1}{4})$ vs.\ $\lambda = e^{\pm i\pi/3}$,
+  $\Gamma(\tfrac{1}{3})$); Galois-twisted Frobenius $\psi_p$ on $\Z[i]$ and $\Z[\omega]$ &
+  \textbf{Proved} &
+  \texttt{UnitCircleCM\-Dichotomy}, \texttt{QuadraticChar\-Dwork} \\
+4. Dedekind--Hurwitz balancing \& explicit oscillation &
+  $\zeta_{\Q(i)}(s) = \zeta(0,s)\,4^{-s}(\zeta(\tfrac{1}{4},s)-\zeta(\tfrac{3}{4},s))$;
+  $\beta(\sigma) > 0$, $\zeta(\sigma) < 0$, $\zeta_{\Q(i)}(\sigma) < 0$ on $(0,1)$;
+  off-line zero $\Longrightarrow |\Theta_{\mathrm{split}}(N) - N| > C N^{\sigma_1}$ &
+  \textbf{Proved} &
+  \texttt{Gaussian\-Dedekind\-Explicit\-Oscillation} \\
+5a. \emph{Vertical} ($p^r$) \& second-ghost slope &
+  Borger $\Lambda$-ring P\'olya lift $B(x) \in \Z[[x]]$; Witt $p^r$ congruences; Buium's CM jet
+  $\delta_p$ ($\ker\delta_p = \F_{1^4}$); Artin--Hasse / Dwork slope $d_p = \frac{p-1}{p^2}$ &
+  \textbf{Proved} &
+  \texttt{PolyaLambda\-Ring}, \texttt{Conjugate\-Simplex} \\
+5b. \emph{Two-leg simplex, CM-radix \& Belyi filter} &
+  Closed-form conjugate simplex $\det E_M(u,v)$ + all-odd-primes CM divisibility; CM-radix
+  $q = \Norm(\alpha)$ $m$-th power sharing; Belyi--Beta idempotent filter $b_m(M)=M$,
+  $(D^{(i)}b_m)(M)=0$ ($1 \le i < m$) &
+  \textbf{Proved} &
+  \texttt{Conjugate\-Simplex\-Belyi\-Multiplicity} \\
+5c. \emph{Scale-shell extraction (Input 1)} \& GRH sandwich &
+  Off-line zero $\Longrightarrow$ pure split-prime shell family $q^u \le X^{1/2-\varepsilon}$,
+  $q^u\cdot\mathrm{margin} \ge R_0$; GRH split-prime cancellation $\Longrightarrow$ family false &
+  \textbf{Proved} &
+  \texttt{Frobenius\-Shell\-Arakelov} \\
+5d. \emph{Input 2 engines}: residue tower, submodular Arakelov minors, Hall unfolding, \& 3-stage cascade &
+  $\Z/q^j\Z \simeq \Z[i]/(\alpha^j)$; char-free zero-share rank $= |G|$; rectangular Bost--Arakelov
+  minors; aperture $\Delta > \tfrac{1}{38}$; Hall $A(\sigma_v A)^{\mathsf{T}} = v v^{\mathsf{T}}$;
+  3-stage cascade $\le C_3/(3 m\ln m)$ &
+  \textbf{Proved} &
+  \texttt{Arakelov\-Submodular\-Carry} \\
+5e. \emph{Global horizontal} ($m = q^u \le X^{1/2-\varepsilon}$) digit-circuit instantiation &
+  Concrete \texttt{CMDigitCircuit\-TowerData} / \texttt{ArakelovLocal\-Detector\-WindowWitness}
+  single-hypothesis reducers for coupled $\zeta_{\Q(i)}$, standalone $\beta$-GRH, and standalone $\zeta$-RH &
+  \textbf{Assembled} (1 open input) &
+  \texttt{Arakelov\-Submodular}, \texttt{Frobenius\-Shell} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Architectural hygiene.}
+Every module in the active frontier compiles cleanly under Lean~4.27 with zero warnings, zero
+placeholders, zero \texttt{BetaMinPath} or \texttt{F1.LambertGRH} imports, and depends exclusively
+on Lean's three standard foundational axioms \texttt{[propext, Classical.choice, Quot.sound]}
+(or \texttt{[propext]} alone for purely algebraic and kernel-evaluated theorems).
+
+\section{The Native Absolute Shtuka Stage: Fixed-Point Collapse vs.\ Two-Leg Prime Placement}
+
+\subsection{Why Exponential Fixed Points Collapse and Where Primes Sit}
+Earlier heuristic models attached primes to the complex fixed points $z_k = -W_{-k-1}(-1)$ of the
+logarithm ($e^{z_k} = z_k$). On the lemniscatic curve $v^2 = u^3 - u$, however, every fixed point
+has $g(z_k) = e^{z_k}/z_k = 1$, so all fixed points collapse onto the single $2$-torsion point
+$(1, 0) \in E[2]$ (\texttt{fixedPoint\_collapses\_to\_twoTorsion}), which is fixed by elliptic
+multiplication $[n]$ for every odd $n$ (\texttt{ellipticMul\_at\_twoTorsionPlus\_odd}) and therefore
+cannot distinguish any two odd primes.
+
+By contrast, for each integer scale $n \ge 2$ (and in particular each prime $p$), the dilation
+$\tau_p(z) = p z$ in the logarithmic plane selects a \emph{unique} real weight
+\[
+  a_p \;=\; \frac{\ln p}{p - 1} \;\in\; (0, 1), \qquad p\,a_p \;\in\; (1, \infty),
+  \qquad g(a_p) \;=\; g(p\,a_p) \;=\; u_p \;>\; e \;>\; 1,
+\]
+placing $a_p$ and $p a_p$ on opposite sides of the critical branch point $z = 1$ ($g(1) = e$) so
+that both land on one real bottom-edge point $P_p = (u_p, v_p) \in E(\R)$ with
+$v_p = \sqrt{u_p^3 - u_p} > 0$ (\texttt{primeEdge\_preimage\_pair}, \texttt{primeEdgePoint\_injective}).
+In the period-square coordinate $\zeta_p \in (0, 2\varpi)$ with $x_p = \slfn^2(\zeta_p/2) = F(a_p)
+= a_p e^{-a_p}$, the two real branches of Lambert $W$ recover the prime ratio and additive
+log-chord directly (\texttt{lambert\_two\_branch\_decode}):
+\[
+  \frac{-W_{-1}(-x_p)}{-W_0(-x_p)} \;=\; \frac{p\,a_p}{a_p} \;=\; p,
+  \qquad (-W_{-1}(-x_p)) - (-W_0(-x_p)) \;=\; \ln p.
+\]
+
+\subsection{Recentring and the Two-Leg Shtuka Equation on \texorpdfstring{$\C/\Z[i]$}{C/Z[i]}}
+An elliptic curve has no preferred origin. Recentring $E$ by $P_p$ (\texttt{recentre} in
+\texttt{TwoLegs\_candidate.lean}) preserves the Weierstrass equation $v^2 = u^3 - u$, moves the
+archimedean prime point $P_p$ to the new origin, and shifts the $p$-power torsion grid $E[p^k]$
+into a coset disjoint from the origin because $P_p$ has infinite order
+(\texttt{irrational\_edge\_and\_twoLeg\_solutions\_infinite\_order}). The intrinsic datum is the
+pair of legs $(O, P_p)$.
+
+\begin{theorem}[Two-Leg Shtuka Solution Counts; \texttt{CayleyTreeTwoLegShtuka\_candidate}, \texttt{AbsoluteShtukaJetTower\_candidate}]
+Let $P \in \C/\Z[i]$ be any marked leg (in particular the archimedean prime leg $P_p$).
+\begin{enumerate}
+  \item For every nonzero CM endomorphism $\alpha \in \Z[i] \setminus \{0\}$, the leg equation
+    $[\alpha]\,Q = P$ on $\C/\Z[i]$ is in canonical bijection with $\Z[i]/(\alpha)$ and has
+    exact cardinality $|\Norm(\alpha)| = \alpha_{\mathrm{re}}^2 + \alpha_{\mathrm{im}}^2$.
+  \item At a split prime $p = \pi\bar{\pi}$ ($p \equiv 1 \pmod 4$), the $1$-step Frobenius shtuka
+    $[\bar{\pi} - 1]\,Q = P_p$ has $p + 1 - 2\Rea\pi = \#E(\F_p)$ solutions; the $m$-step
+    Frobenius-iterated shtuka $[\bar{\pi}^m - 1]\,Q = P_p$ has
+    $|p^m + 1 - 2\Rea(\pi^m)| = \#E(\F_{p^m}) > 0$ solutions; and the $m$-fold chained Hecke
+    modification $[(\bar{\pi} - 1)^m]\,Q = P_p$ has $(\#E(\F_p))^m$ solutions.
+  \item At an inert prime $p \equiv 3 \pmod 4$, $[-(p+1)]\,Q = P_p$ has $(p+1)^2 = \#E(\F_{p^2})$
+    solutions, and its $m$-fold chained modification $[(-(p+1))^m]\,Q = P_p$ has $(p+1)^{2m}$
+    solutions.
+\end{enumerate}
+\end{theorem}
+
+\section{Unit-Circle CM Dichotomy, \texorpdfstring{$\Gamma(1/4)$ \& $\Gamma(1/3)$}{Gamma(1/4) and Gamma(1/3)} Periods, and Good Reduction}
+
+Along the unit-modulus rail $|g(z)| = 1$ ($e^{2x} = x^2 + y^2$), choosing a fourth branch value
+$\lambda$ on the unit circle $|\lambda| = 1$ ($\lambda \ne 1$) alongside $\{0, \infty, 1\}$ yields
+the Legendre family $E_\lambda : v^2 = u(u-1)(u-\lambda)$ with
+$j(\lambda) = 256(\lambda^2 - \lambda + 1)^3 / (\lambda^2(\lambda - 1)^2)$. Two CM curves appear on
+$|\lambda| = 1$: the lemniscatic curve at $\lambda = -1$ ($\theta = \pi$) and the equianharmonic
+curve at $\lambda = e^{\pm i\pi/3}$ ($\theta = \pm \pi/3$). Module
+\texttt{UnitCircleCMDichotomy\_candidate.lean} resolves their exact relationship and answers why
+$\lambda = -1$ is uniquely selected for archimedean prime placement while $\lambda = e^{\pm i\pi/3}$
+supplies complementary good reduction at $p = 2$:
+
+\begin{theorem}[Unit-Circle CM Dichotomy \& Period Identities; \texttt{UnitCircleCMDichotomy\_candidate}]
+\leavevmode
+\begin{enumerate}
+  \item \textbf{$j$-invariant dichotomy on $|\lambda| = 1$}: For $|\lambda| = 1$ with $\lambda \ne 1$,
+    $j(\lambda) = 1728 \iff \lambda = -1$, while on $\C \setminus \{0, 1\}$,
+    $j(\lambda) = 0 \iff \lambda \in \{e^{i\pi/3}, e^{-i\pi/3}\}$ ($\lambda^2 - \lambda + 1 = 0$).
+  \item \textbf{Unique real fiber over prime abscissas}: For every real $u > 1$ (hence every
+    $u_p = g(a_p) > e > 1$) and every $|\lambda| = 1$ ($\lambda \ne 1$), a real ordinate $v \in \R$
+    satisfies $v^2 = u(u-1)(u-\lambda)$ if and only if $\lambda = -1$. At $\lambda = e^{i\pi/3}$,
+    $\Ima\bigl(u(u-1)(u - e^{i\pi/3})\bigr) = -\tfrac{\sqrt{3}}{2}\,u(u-1) < 0$. Moreover,
+    descending $j = 0$ to any rational depressed cubic $v^2 = u^3 + c$ ($c \ne 0$) evicts the
+    shtuka zero leg $u = 0$ from the finite branch locus.
+  \item \textbf{Chowla--Selberg Beta/Gamma periods}:
+    \[
+      B\!\left(\tfrac{1}{4}, \tfrac{1}{2}\right) \;=\; \frac{\Gamma(1/4)^2}{\sqrt{2\pi}} \;=\; 2\varpi,
+      \qquad
+      B\!\left(\tfrac{1}{3}, \tfrac{1}{3}\right) \;=\; \frac{\sqrt{3}\,\Gamma(1/3)^3}{2\pi},
+      \qquad
+      B\!\left(\tfrac{1}{6}, \tfrac{1}{2}\right) \;=\; \frac{3\cdot 2^{2/3}\,\Gamma(1/3)^3}{4\pi}.
+    \]
+  \item \textbf{Inert point counts \& all-primes good reduction}: For every prime $p \equiv 2 \pmod 3$
+    (including $p = 2$), $\#\{(u,v) \in \F_p^2 : v^2 = u^3 + 1\} = p$ via the explicit polynomial
+    inverse $v \mapsto ((v^2 - 1)^{(2p-1)/3}, v)$. The lemniscatic curve ($\Delta = 64$) and minimal
+    equianharmonic curve $v^2 + v = u^3$ ($\Delta = -27$) satisfy $\gcd(64, 27) = 1$, giving smooth
+    CM reduction at every prime $p \ge 2$.
+\end{enumerate}
+\end{theorem}
+
+\section{Cayley vs.\ P\'olya Rooted Trees: Borger's \texorpdfstring{$\F_1$ ($\Lambda$-Ring)}{F1 (Lambda-Ring)} Lift of Lambert \texorpdfstring{$W$}{W}}
+
+\subsection{Cayley's Labelled Tree Series and Shared Archimedean / \texorpdfstring{$p$}{p}-Adic Radius}
+Evaluating Cayley's exponential generating series $T(x) = -W_0(-x) = \sum_{n \ge 1} \frac{n^{n-1}}{n!} x^n$
+at the prime curve coordinate $x_p = \slfn^2(\zeta_p/2) = a_p e^{-a_p}$ returns the archimedean
+weight $T(x_p) = a_p = \frac{\ln p}{p-1}$, while the factor $e^{-a_p} = p^{-1/(p-1)}$ is
+simultaneously the $p$-adic convergence boundary of $T(x)$ via Legendre's formula
+$v_p(n!) = (n - s_p(n))/(p - 1)$ (\texttt{cayley\_radius\_and\_idele\_rescaling},
+\texttt{cayley\_treeSeries\_padic\_radius\_bounds}). Modulo $p$, Cayley's counts $R(n) = n^{n-1}$
+govern the lemniscatic Frobenius trace at split primes $p \equiv 1 \pmod 4$ ($m = (p-1)/4$,
+$c_n = n^{n-1}/n! \bmod p$):
+\[
+  R\!\left(\tfrac{p-1}{4}\right) \;\equiv\; -4 \;=\; (1 + i)^4 \pmod p,
+  \qquad
+  -\frac{c_m^2}{8\,c_{2m}} \;\equiv\; \frac{1}{2}\binom{2m}{m} \;\equiv\; \Rea\pi \pmod p
+\]
+(\texttt{cayleyTreeCount\_quarter\_mod\_prime}, \texttt{cayleyTreeCoeff\_ratio\_eq\_gauss\_binomial}).
+
+\subsection{P\'olya's Unlabelled Trees as Borger's Plethystic Lift and the Unique \texorpdfstring{$p = 2$}{p = 2} Exclusion}
+In Borger's $\F_1$ geometry, a $\Lambda$-ring structure on $\Z[[x]]$ is generated by the commuting
+Adams Frobenius lifts $\psi_m(x) = x^m$ (\texttt{Polynomial.expand}, matching
+\texttt{F1.ThetaLinkModel.powerLink m}). Cayley's equation $T(x) = x\exp(\psi_1(T)(x))$ retains
+only $m = 1$. Replacing $\exp$ by Borger's plethystic exponential yields \emph{literally} P\'olya's
+functional equation for unlabelled rooted trees:
+\[
+  B(x) \;=\; x\,\exp\!\left(\sum_{m \ge 1} \frac{\psi_m(B)(x)}{m}\right)
+  \;=\; x \prod_{n \ge 1} (1 - x^n)^{-t_n}
+  \;=\; \sum_{n \ge 1} t_n x^n \;\in\; \Z[[x]],
+\]
+with $(t_1, \dots, t_7) = (1, 1, 2, 4, 9, 20, 48)$ (OEIS A000081;
+\texttt{polyaTreeCount\_first\_seven}).
+
+\begin{theorem}[Plethystic Cancellation, Witt $p^r$ Congruences, \& Otter Radius Sandwich; \texttt{PolyaLambdaRingMultiplicity\_candidate}]
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Adams--Kodaira--Spencer denominator cancellation}: Under $\theta_X = X \frac{d}{dX}$,
+    $\theta_X(\psi_m(f)) = m\,\psi_m(\theta_X f)$ and $\theta_X^k(\psi_N(f)) = N^k\,\psi_N(\theta_X^k f)$,
+    cancelling $1/m$ in $\sum_{m \ge 1} \psi_m(B)/m$ to produce Otter's recurrence
+    $(n - 1)t_n = \sum_{k=1}^{n-1} t_{n-k} c_k$ where $c_k = \sum_{d \mid k} d\,t_d$.
+  \item \textbf{Gauss--Witt prime-power multiplicity}: For every prime $p$ and every $r \ge 1$,
+    $c_{p^r} - c_{p^{r-1}} = p^r\,t_{p^r}$, hence $p^r \mid (c_{p^r} - c_{p^{r-1}})$.
+  \item \textbf{Adelic conservation \& unique $p = 2$ exclusion}: Every critical Otter radius
+    $\rho \in (0, 1)$ satisfying $\rho = \exp(-1 - R)$ with
+    $\tfrac{1}{2}(\rho^2 + \rho^4) + \tfrac{1}{3}\rho^3 \le R \le \frac{\rho^2}{1 - \rho^2}$
+    satisfies $\frac{81}{250} < \rho < \frac{171}{500} < e^{-1}$, and:
+    \[
+      x_p \;=\; F(a_p) \;<\; \frac{81}{250} \;<\; \rho \quad (\forall \text{ odd primes } p \ge 3),
+      \qquad
+      \rho \;<\; \frac{171}{500} \;<\; \frac{\ln 2}{2} \;=\; x_2.
+    \]
+\end{enumerate}
+\end{theorem}
+
+Thus $p = 2$---the unique ramified prime of $v^2 = u^3 - u$ ($\Delta = 64$)---is simultaneously the
+unique prime whose Cayley coordinate $x_2$ falls outside P\'olya's real convergence disc!
+
+\section{The Multiplicity Diagnosis: Vertical (\texorpdfstring{$p^r$}{p\^r}) Success vs.\ Horizontal Two-Leg Mechanisms}
+
+\subsection{Vertical Multiplicity: CM \texorpdfstring{$\Lambda$}{Lambda}-Rings, Weil Ghosts, and Buium's \texorpdfstring{$p$}{p}-Derivation (\texorpdfstring{$\F_{1^4}$}{F\_\{1\^4\}} Constants)}
+Does Borger's $\Lambda$-ring lift supply multiplicity? \textbf{Vertically (along prime powers $p^r$),
+yes---completely.} Across both CM rings $\Z[i]$ and $\Z[\omega]$, and on the iterated shtuka itself,
+we prove four vertical amplification theorems:
+
+\begin{theorem}[CM $\Lambda$-Ring $p^r$ Lifting, Weil Ghosts, \& Buium's Jet; \texttt{PolyaLambdaRingMultiplicity\_candidate}, \texttt{AbsoluteShtukaJetTower\_candidate}]
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Universal Dieudonn\'e--Dwork lifting}: In any commutative ring $A$, any ring
+    endomorphism $\psi : A \to+* A$ satisfying $p \mid (\psi(x) - x^p)$ satisfies
+    $p^r \mid \bigl(\psi(a^{p^{r-1}}) - a^{p^r}\bigr)$ for all $r \ge 1$ and $a \in A$.
+  \item \textbf{Complementary CM $\Lambda$-rings on $\Z[i]$ and $\Z[\omega]$}:
+    On $\Z[i]$, $\psi_n = \mathrm{id}$ ($n \equiv 1 \pmod 4$), $\mathrm{conj}$ ($n \equiv 3 \pmod 4$)
+    gives $p^r$ multiplicity at every odd prime $p$ (split and inert), while no ring endomorphism
+    lifts Frobenius at $p = 2$. On $\Z[\omega]$, $\psi_2 = \mathrm{conj}$ repairs $p = 2$ to
+    arbitrary $2^r$ multiplicity, while no ring endomorphism lifts Frobenius at $p = 3$.
+  \item \textbf{Dwork--Witt--Borger congruences for iterated shtuka counts}: At every odd prime $p$
+    (both split $p \equiv 1 \pmod 4$ and inert $p \equiv 3 \pmod 4$) and every $r \ge 1$, the
+    $m$-step two-leg shtuka counts $N_m(p) = \#E(\F_{p^m})$ satisfy $p^r \mid (N_{p^r}(p) - N_{p^{r-1}}(p))$.
+  \item \textbf{Buium's CM $p$-derivation \& $\F_{1^4}$ constants}: For every odd prime $p$,
+    $\delta_p(z) = (\psi_p(z) - z^p)/p \in \Z[i]$ satisfies
+    $\delta_p(w z) = \psi_p(w)\delta_p(z) + z^p\delta_p(w)$, degree-$p$ homogeneous Witt defect
+    $p\cdot\mathrm{addDefect}(\delta_p)(w,z) = w^p + z^p - (w+z)^p$, jet divisibility
+    $p^{r-1} \mid \delta_p(z^{p^{r-1}})$, and universal constant kernel
+    \[
+      \delta_p(z) = 0 \;\Longleftrightarrow\; z \in \{0, 1, -1, i, -i\} \;=\; \{0\} \cup \mu_4 \;=\; \F_{1^4}.
+    \]
+\end{enumerate}
+\end{theorem}
+
+\subsection{Horizontal Multiplicity: Breaking the \texorpdfstring{$1$}{1}-Leg Scaling Wall via Two-Leg Shtuka Sections}\label{sec:horiz}
+In the horizontal direction (accumulating multiplicity $m \approx \sqrt{X}$ across distinct
+first-power primes $p \in S$), $B(x)$ alone cannot beat the product formula because removing $1/n!$
+contracts the archimedean radius from $e^{-1}$ to $\rho < e^{-1}$. Likewise, a square $1$-leg
+confluent jet Wronskian satisfies $\det\mathcal{W}_{2,2}(x_1, x_2) = (x_2 - x_1)^4$
+(\texttt{det\_confluentWronskianTwoTwo}), scaling both valuation and degree by $m^2$. We formalize
+three concrete mechanisms that clarify how two-leg asymmetry breaks $1$-leg scaling:
+
+\begin{enumerate}
+  \item \textbf{Order-$m$ Belyi--Beta two-leg section} (\texttt{belyiBetaHomog\_multiplicity},
+    \texttt{gaussian\_belyiBetaHomog\_prime\_pow\_dvd}):
+    \[
+      \mathcal{B}_m(u, v) \;=\; \sum_{j=0}^{m-1} \binom{2m-1}{m+j} u^{m+j}(v-u)^{m-1-j}
+    \]
+    satisfies $u^m \mid \mathcal{B}_m(u,v)$, $(v-u)^m \mid (v^{2m-1} - \mathcal{B}_m(u,v))$,
+    reflection duality $b_m(x) + b_m(1-x) = 1$, uniform archimedean bound $0 \le b_m(x) \le 1$ on
+    $[0,1]$, and $p^m \mid \bigl((z^p)^{2m-1} - \mathcal{B}_m(\psi_p(z), z^p)\bigr)$ on $\Z[i]$
+    for every odd prime $p$ and all $m \ge 1$.
+  \item \textbf{Stepanov--Bombieri two-leg Frobenius multiplicity on $v^2 = u^3 - u$ over $\F_p$}
+    (\texttt{stepanov\_bombieri\_lemniscatic\_twoLeg\_multiplicity}): For every odd prime $p$,
+    every $1 \le m \le \frac{p-1}{2}$ (including $m = \lfloor\sqrt{p}\rfloor$ for $p \ge 5$), and
+    every $a > 3m$, combining the Frobenius leg $X \mapsto X^p$ with the lemniscatic Euler leg
+    $E_p(X) = (X^3 - X)^{(p-1)/2}$ yields a nonzero polynomial $F \in \F_p[X]$ of \emph{linear-in-$m$}
+    degree $\le p(a-1) + (m-1) + \frac{3(p-1)}{2}$ satisfying $(X - u_0)^m \mid F$ at \emph{every}
+    non-$2$-torsion rational point $(u_0, v_0) \in E(\F_p)$.
+  \item \textbf{Global multi-prime Siegel--Hasse $p^m$-jet section over $\Z[X]$}
+    (\texttt{siegel\_hasse\_multiPrime\_auxiliary\_jet}): For any finite set $S$ of primes with
+    $(\prod_{p \in S} p)^{m(m+1)/2} < (H+1)^D$ and local targets $u_p \in \Z$, constructs a single
+    global nonzero $F \in \Z[X]$ ($\deg F < D$, $|F_n| \le H$) with
+    $p^{m-k} \mid (D^{(k)} F)(u_p)$ ($0 \le k < m$, $p \in S$), forcing
+    $\bigl(\prod_{p \in S} p^m\bigr) \mid F(x_0)$ whenever $p \mid (x_0 - u_p)$ for all $p \in S$.
+    The exponent $\frac{m(m+1)}{2}$ exhibits the exact 1D Taylor--Hasse filtration cost in
+    characteristic~$0$.
+  \item \textbf{Closed-form $X$-axis conjugate-symmetric two-leg simplex determinant \& all-odd-primes
+    CM $\Lambda$-ring divisibility} (\texttt{det\_conjugateSimplexMatrix},
+    \texttt{conjugateSimplex\_all\_odd\_primes\_dvd}): Evaluating the conjugate-symmetric two-leg
+    basis $\{z^j \bar{z}^\ell : j + \ell \le M\}$ of dimension $K = \binom{M+2}{2}$ at the Gaussian
+    simplex $z_{a,b} = u_a + i v_b \in \Z[i]$ ($a + b \le M$) yields exact closed-form determinant
+    \[
+      \det E_M(u, v) \;=\; (-2i)^{\binom{M+2}{3}}
+      \prod_{0 \le r < s \le M} (u_s - u_r)^{M + 1 - s}
+      \prod_{0 \le r < s \le M} (v_s - v_r)^{M + 1 - s},
+    \]
+    while at \emph{every} odd prime $p$---both split ($p \equiv 1 \pmod 4$, $\psi_p = \mathrm{id}$)
+    and inert ($p \equiv 3 \pmod 4$, $\psi_p = \mathrm{conj}$)!---a determinant-$1$ unitriangular
+    basis change proves $(p : \Z[i])^{\sum_{j+\ell \le M}(\lfloor j/p\rfloor + \lfloor \ell/p\rfloor)}
+    \mid \det E_M(u,v)$ on \emph{one fixed global matrix}, keeping inert primes at full $1/p$ slope
+    with zero $\pi_p$ archimedean tax.
+  \item \textbf{Native CM-isogeny radix $q = \Norm(\alpha)$ $m$-th power sharing \& universal
+    Belyi--Beta idempotent Hasse-derivative filter}
+    (\texttt{cmIsogeny\_\allowbreak radix\_\allowbreak power\_\allowbreak share\_\allowbreak rank\_\allowbreak retention},
+    \texttt{belyiBetaPoly\_\allowbreak idempotent\_\allowbreak hasseDeriv\_\allowbreak filter},
+    \texttt{belyiBetaPoly\_\allowbreak commuting\_\allowbreak window\_\allowbreak elimination},
+    \texttt{ordered\_\allowbreak slope\_\allowbreak window\_\allowbreak one\_\allowbreak slot\_\allowbreak cancellation}):
+    For any split Gaussian prime CM endomorphism $[\alpha] : E \to E$ of prime norm $q = \Norm(\alpha)$
+    and $m = q^u$, decomposing $y(v) = \alpha^m v = w(v,c) + z(v,c)$ with
+    $w(v,c) = \alpha^m(v - b^{q^u})$ and $z(v,c) = (\alpha b)^{q^u}$ ($b = (v-c) \bmod q$) makes $z$
+    an exact $m$-th power in $\Z[i]$, pins $w(v,c) \equiv \alpha^m c \pmod{\alpha^{m+1}}$ across all
+    $q$ rows simultaneously, and retains nonzero order-$q$ Vandermonde determinant in characteristic~$0$.
+    Moreover, our univariate order-$m$ Belyi--Beta polynomial $b_m(X) = \mathcal{B}_m(X, 1) \in \Z[X]$
+    satisfies $\sum_{u=0}^{2m-1} |a_u| \le 3^{2m-1}$ and, for \emph{any} idempotent $M^2 = M$ in any
+    (possibly noncommutative) unital ring $A$, fixes $b_m(M) = M$ while annihilating
+    $(D^{(i)} b_m)(M) = 0$ for all $1 \le i < m$---eliminating all low-multiplicity window powers
+    $W^1, \dots, W^{m-1}$ when $M W = W M$. Alternating sign pairing compresses any ordered window of
+    $2k+1$ prime log-slopes in $[a, b]$ into the single-slot interval $[a, b]$ independently of $k$.
+\end{enumerate}
+
+\section{Unconditional Explicit Prime Oscillation \& Calibrated CM-Arakelov Comparator}
+
+Modules \texttt{GaussianDedekindExplicitOscillation\_candidate.lean} and
+\texttt{CalibratedShtukaRHComparator\_candidate.lean} discharge the complex-analytic half of the
+Dedekind--Hurwitz reduction \emph{100\% unconditionally} in Lean~4.27 and audit the Arakelov
+window interface for vacuity:
+
+\begin{theorem}[Unconditional Real-Interval Signs, Split-Prime Oscillation, \& Calibrated Comparator]
+Let $\zeta_{\Q(i)}(s) = \zeta(s)\,\beta(s) = \zeta(0,s)\cdot 4^{-s}\bigl(\zeta(\tfrac{1}{4},s) - \zeta(\tfrac{3}{4},s)\bigr)$.
+\begin{enumerate}
+  \item \textbf{No real / Siegel zeros on $(0, 1)$}
+    (\texttt{intrinsicGaussianDedekindZeta\_\allowbreak real\_\allowbreak neg\_\allowbreak on\_\allowbreak Ioo}):
+    For every real $\sigma \in (0, 1)$, $\beta(\sigma) > 0$, $\zeta(\sigma) < 0$, and
+    $\zeta_{\Q(i)}(\sigma) < 0$ (with zero imaginary part). Every hypothetical strip zero $\rho_0$
+    satisfies $\Ima \rho_0 \ne 0$.
+  \item \textbf{Unconditional first-power split-prime oscillation}
+    (\texttt{offLineZero\_\allowbreak forces\_\allowbreak firstPower\_\allowbreak splitPrime\_\allowbreak oscillation}):
+    If $\zeta_{\Q(i)}(\rho_0) = 0$ with $\tfrac{1}{2} < \Rea \rho_0 < 1$, then for every
+    $\sigma_1 \in (\tfrac{1}{2}, \Rea \rho_0)$, every $C \ge 0$, and every $N_0 \in \mathbb{N}$,
+    there exists $N \ge N_0$ such that the pure first-power split-prime sum
+    $\Theta_{\mathrm{split}}(N) = \sum_{p \le N,\, p \equiv 1\,(4)} 2\ln p$ satisfies
+    $|\Theta_{\mathrm{split}}(N) - N| > C\,N^{\sigma_1}$.
+  \item \textbf{Single-hypothesis arithmetic RH reduction}
+    (\texttt{unconditional\_\allowbreak splitPrime\_\allowbreak chebyshev\_\allowbreak implies\_\allowbreak RH}):
+    With zero remaining complex-analytic hypotheses, if $|\Theta_{\mathrm{split}}(N) - N| \le C_\sigma N^\sigma$
+    eventually for every $\sigma \in (\tfrac{1}{2}, 1)$, then
+    $\mathrm{RiemannHypothesis} \wedge \mathrm{IntrinsicBetaCompletedRH}$ holds.
+  \item \textbf{Vacuity audit \& calibrated CM-Dwork window}
+    (\texttt{unconstrained\_\allowbreak logPrimeWindowExcess\_\allowbreak inhabited},
+    \texttt{Calibrated\-CMDwork\-PrimeWindow},
+    \texttt{no\_\allowbreak spurious\_\allowbreak single\_\allowbreak prime\_\allowbreak window\_\allowbreak at\_\allowbreak five\_\allowbreak thirteen}):
+    Because unconstrained \texttt{LogPrimeWindowExcess} left \texttt{weight} free relative to
+    \texttt{logScale}, it was inhabited in ZFC, making universal quantification over all
+    unconstrained windows over-quantified. Locking weights to the Artin--Hasse second-Witt-ghost
+    slope $d_p = \frac{p-1}{p^2}$ (\texttt{dwork\_artinHasse\_second\_ghost\_slope}) and logarithmic
+    budget to $\tfrac{1}{2}\ln\Norm(\alpha)$ for a split prime CM endomorphism $\alpha \in \Z[i]$
+    forces $\sum_{p \in S} \ln p > \tfrac{q}{2}\ln q$ and provably excludes spurious small prime sets
+    (such as $q = \Norm(2+i) = 5$, $S = \{13\}$).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Decoupled Standalone \texorpdfstring{$\beta$}{beta}-GRH vs.\ \texorpdfstring{$\zeta$}{zeta}-RH \& Multi-Route Horizontal Multiplicity Analysis}
+
+Module \texttt{DecoupledBetaZetaExplicit\_candidate.lean} decouples the two Hurwitz rails of
+$\zeta_{\Q(i)}(s) = \zeta(s)\,\beta(s)$ so that standalone $\beta$-GRH and standalone $\zeta$-RH
+can be targeted either separately or jointly:
+\begin{itemize}
+  \item \textbf{Hurwitz prime-rail identities} (\texttt{hurwitz\_\allowbreak primeTheta\_\allowbreak rail\_\allowbreak identities}):
+    For all $N \ge 2$, $\vartheta(N) = \ln 2 + \tfrac{1}{2}\Theta_{\mathrm{split}}(N) + \vartheta_{\mathrm{inert}}(N)$
+    and $\vartheta_{\chi_4}(N) = \sum_{p \le N} \chi_4(p)\ln p = \tfrac{1}{2}\Theta_{\mathrm{split}}(N) - \vartheta_{\mathrm{inert}}(N)$.
+  \item \textbf{Standalone $\beta$-GRH reduction} (\texttt{unconditional\_\allowbreak splitMinusInert\_\allowbreak prime\_\allowbreak implies\_\allowbreak betaGRH}):
+    Because $\beta(s) = L(s, \chi_4)$ is \emph{entire} on $\C$ (no pole at $s = 1$ and no main term
+    $N$), any off-line zero $\beta(\rho_0) = 0$ with $\tfrac{1}{2} < \sigma_1 < \Rea\rho_0$ forces
+    $|\vartheta_{\chi_4}(N)| > C N^{\sigma_1}$; thus $|\vartheta_{\chi_4}(N)| \le C_\sigma N^\sigma$
+    ($\sigma \in (\tfrac{1}{2}, 1)$) implies $\mathrm{IntrinsicBetaCompletedRH}$ independently of $\zeta(s)$.
+  \item \textbf{Standalone $\zeta$-RH reduction} (\texttt{unconditional\_\allowbreak primeTheta\_\allowbreak implies\_\allowbreak zetaRH}):
+    Any off-line zero $\zeta(\rho_0) = 0$ in $\tfrac{1}{2} < \Rea\rho_0 < 1$ forces
+    $|\vartheta(N) - N| > C N^{\sigma_1}$, reducing $\mathrm{RiemannHypothesis}$ alone to
+    $|\vartheta(N) - N| \le C_\sigma N^\sigma$.
+\end{itemize}
+
+Module \texttt{CanonicalShtukaRoutes\_candidate.lean} then tests all four candidate native
+horizontal-multiplicity mechanisms against the Arakelov conservation law:
+\begin{enumerate}
+  \item \textbf{Route A --- CM twist rescaling \& 2-point coset ceiling}
+    (\texttt{cmTwistRescaling\_\allowbreak isomorphism\_\allowbreak and\_\allowbreak adelic\_\allowbreak balance},
+    \texttt{twoPoint\_\allowbreak cmCoset\_\allowbreak crossDiff\_\allowbreak conservation\_\allowbreak ceiling}):
+    $(u, v) \mapsto (\alpha^{2m} u, \alpha^{3m} v)$ maps $v^2 = u^3 - u$ to $V^2 = U^3 - \alpha^{4m} U$
+    isomorphically modulo every $p \nmid q = \Norm(\alpha)$, with exact discriminant norm balance
+    $\Norm(\alpha^{12m}) = q^{12m}$. In 2-point cosets $z_{a,v} = r_a + \alpha^m v$, cross-coset
+    differences ($\alpha \nmid r_2 - r_1$) gain zero $\alpha$-adic divisibility while paying
+    $\|\Delta z\|_{\C} \ge (\sqrt{q})^m\|v_2 - v_1\|_{\C} - \|r_2 - r_1\|_{\C}$.
+  \item \textbf{Route B --- Unitary CM theta--Fourier intertwining \& quasi-idempotent denominator cost}
+    (\texttt{cmDftMatrix\_\allowbreak unitary\_\allowbreak and\_\allowbreak dilation\_\allowbreak intertwining},
+    \texttt{belyiBetaHomog\_\allowbreak quasiIdempotent\_\allowbreak denominator\_\allowbreak cost}):
+    Over $\Z/N\Z$, $F_N^\dagger F_N = N\cdot I$, $T_u^\dagger T_u = I$, and $F_N T_u = T_{u^{-1}} F_N$.
+    However, clearing denominators of a rational character projector to $M^2 = d\cdot M$ ($d \in \Z$)
+    yields $\mathcal{B}_m(M, d) = d^{2m-2} M$: rational projectors ($d = N > 1$) pay an exponential
+    $N^{2m-2}$ archimedean tax, whereas integral idempotents ($d = 1$, $M^2 = M$) pay $1$.
+  \item \textbf{Route C --- $\mu_4 = (\F_{1^4})^\times$ Belyi quotient \& global bounded-$[0,1]$ Belyi--Beta Frobenius lift}
+    (\texttt{lemniscatic\_\allowbreak mu4\_\allowbreak belyiQuotient\_\allowbreak legs},
+    \texttt{belyiBetaPoly\_\allowbreak half\_\allowbreak prime\_\allowbreak add\_\allowbreak one\_\allowbreak frobenius\_\allowbreak lift}):
+    The $\mu_4$-invariant Belyi coordinates $(x, y) = (u^2, u v^2)$ satisfy $y = x(x-1)$ on $\{0, 1, \infty\}$.
+    Crucially, for \emph{every} odd prime $p$, setting $m = \frac{p+1}{2}$ gives $2m - 1 = p$ and
+    $p \mid \bigl(b_{(p+1)/2}(X) - X^p\bigr)$ in $\Z[X]$, so one single real polynomial
+    $b_{(p+1)/2}(z)$ computes Borger's CM $\Lambda$-ring $\psi_p(z) \bmod p$ across \emph{all} split
+    and inert odd primes on $\Z[i]$ while mapping $[0, 1] \to [0, 1]$ with $b_{(p+1)/2}(\tfrac{1}{2}) = \tfrac{1}{2}$.
+  \item \textbf{Route D --- Surviving canonical core (CM power-sharing jump, unconditional noncommutative
+    fast/slow Belyi--Beta elimination, Atkinson--Spitzer 3-window uniqueness + one-slot cancellation,
+    \& scale-shell $(X, q X]$ calibration)}
+    (\texttt{cmTorsion\_\allowbreak powerShare\_\allowbreak cardinality\_\allowbreak jump},
+    \texttt{belyiBetaPoly\_\allowbreak noncomm\_\allowbreak fastSlow\_\allowbreak elimination},
+    \texttt{orderedSlope\_\allowbreak threeWindow\_\allowbreak uniqueness},
+    \texttt{orderedSlope\_\allowbreak window\_\allowbreak oneSlot\_\allowbreak vanishing},
+    \texttt{scaleCalibratedCMShtukaWindow\_\allowbreak bounds}):
+    Frobenius $m$-th power sharing jumps state cardinality from $q^{m+1}$ to $q^{m+2}$ at fixed
+    visible share budget $q^{m+1}$; ordered moments $S_n = \sum_{i=0}^n \binom{n}{i} W_i M^{n-i}$
+    eliminate $W_1, \dots, W_{k-1}$ in \emph{any} noncommutative ring $A$ with \emph{zero}
+    commutativity hypothesis between $W_i$ and $M$ (with top odd $M$-coefficient $0$ and scalar bound
+    $\le 2\cdot 3^{2k-1}$); unique decreasing 3-window slope factorization $E = (H * M) * L$ into
+    $[b, \infty)$, $[a, b)$, $(-\infty, a)$ forces $(M^{-1})(B) = 0$ on every subset $B \ni r_0$
+    for any external-slope commuting slot $r_0$; and restricting split primes to one $q$-adic shell
+    $X < p \le q X$ bounds all pairwise log-slope differences strictly below $\ln q$.
+\end{enumerate}
+
+\subsection{Assembled Native CM-Shtuka Horizontal Multiplicity Engine}
+In \texttt{AssembledShtukaMultiplicity\_\allowbreak candidate.lean}, the surviving Route~D mechanisms
+are explicitly coupled into one unified horizontal-multiplicity assembly across \emph{all} odd primes
+(both split $p \equiv 1 \pmod 4$ and inert $p \equiv 3 \pmod 4$):
+\begin{enumerate}
+  \item \textbf{Unit-free CM $\alpha^j$-lattice rounding on $\Z[i]$}
+    (\texttt{cmBalancedModRep\_\allowbreak bounds}, \texttt{cmAlphaPowModRep\_\allowbreak bounds}):
+    Because $\Q(i)$ is imaginary quadratic with a square fundamental domain, nearest-integer rounding
+    of $(x\bar{\beta})/\Norm(\beta)$ constructs explicit $q_{\mathrm{quot}}, r \in \Z[i]$ with
+    $x = \beta q_{\mathrm{quot}} + r$ and $2\Norm(r) \le \Norm(\beta)$. For $\beta = \alpha^j$
+    ($\Norm(\alpha) = q$), $\alpha^j \mid (x - r)$ and $\|r\|_{\C} \le q^{j/2}/\sqrt{2} \le q^{j/2}$,
+    eliminating positive unit-group slack ($\delta_z = 0$) against the per-step CM budget $\frac{1}{2}\ln q$.
+  \item \textbf{Dual-modulus keep/correction auxiliary-shift \& slope-window dichotomy}
+    (\texttt{assembled\_\allowbreak keepCorrection\_\allowbreak dualModulus\_\allowbreak dichotomy}):
+    Setting $L_A = \alpha^{r_0} b + A \in \Z[i]$ reveals $A$ modulo $\alpha^{r_0}$ while recovering
+    $b$ modulo every $p \nmid q$ via an explicit inverse $\beta_p \in \Z[i]$. Expanding
+    $\prod_{r \in S_{\mathrm{des}}} (L_{\mathrm{op}}(r) - A_{\mathrm{op}}(r))$ across $|S_{\mathrm{des}}| = 2m$
+    commuting slots splits into \emph{Keep subsets} ($|K| < m$, retaining $\ge m + 1$ unperturbed
+    $L_{\mathrm{op}}$-slots for mod-$p$ Frobenius multiplicity) and \emph{Correction subsets}
+    ($|K| \ge m$, compressed archimedeanly by $(B/G)^m G^{2m}$ and containing a slot $r_0 \in K$ whose
+    sub-window slope $< a$ triggers exact annihilation $(M^{-1})(B_{\mathrm{all}}) = 0$ for every
+    $B_{\mathrm{all}} \ni r_0$).
+  \item \textbf{Stirling binomial bound, Legendre--Fenchel duality, \& exponential activation decay}
+    (\texttt{binomial\_\allowbreak le\_\allowbreak exp\_\allowbreak mul\_\allowbreak div\_\allowbreak pow},
+    \texttt{legendre\_\allowbreak fenchel\_\allowbreak entropy\_\allowbreak bound},
+    \texttt{allOddScaleCalibratedWindow\_\allowbreak properties},
+    \texttt{cmWindow\_\allowbreak activation\_\allowbreak exponential\_\allowbreak decay}):
+    Proves $\binom{n}{k} \le (e n / k)^k$ ($k \ge 1$) and
+    $k\ln(e D_f / k) \le R k + D_f e^{-R}$ ($k, D_f > 0$, $R \in \R$). On
+    \texttt{AllOddScaleCalibratedCMShtukaWindow} (which admits both split and inert odd primes $p > q$
+    in $X < p \le q X$ via $b_{(p+1)/2}(z) \equiv \psi_p(z) \pmod p$, while ruling out spurious
+    singletons such as $\{7\}$ at $q = 5$), substituting $R = \Gamma_W(m) - h_z - \frac{r}{2}$ with
+    $r = m\cdot\mathrm{margin} > 0$ ($\delta_z = 0$) cancels $\Gamma_W(m)\bar{k}$ and proves
+    exponential degree suppression $\frac{r}{2}\bar{k} \le U + D_f e^{-r/2}$.
+  \item \textbf{Shared-carry $H$-vs.-$J$ cancellation \& end-to-end Dedekind / $\beta$-GRH / $\zeta$-RH reducers}
+    (\texttt{assembled\_\allowbreak carry\_\allowbreak sharing\_\allowbreak surplus\_\allowbreak lower\_\allowbreak bound},
+    \texttt{assembled\_\allowbreak cm\_\allowbreak shtuka\_\allowbreak implies\_\allowbreak RH\_\allowbreak and\_\allowbreak betaGRH},
+    \texttt{assembled\_\allowbreak cm\_\allowbreak shtuka\_\allowbreak implies\_\allowbreak standalone\_\allowbreak betaGRH},
+    \texttt{assembled\_\allowbreak cm\_\allowbreak shtuka\_\allowbreak implies\_\allowbreak standalone\_\allowbreak zetaRH}):
+    Shared baseline terms $P_{\mathrm{base}} + B_{\mathrm{share}}$ and single-level shifts cancel
+    identically across the CM carry tower, leaving the linear extra-digit surplus
+    $v_{\mathrm{mult}} A_{\mathrm{digits}} \Delta_{\mathrm{slope}} \ln q$ to contradict the global
+    adelic product-formula upper bound.
+\end{enumerate}
+
+\subsection{Unconditional Input 1 Discharge, Four-Trap Vacuity Sandwich, \& Single-Hypothesis Arakelov Reducers}
+Module \texttt{FrobeniusShellArakelov\_\allowbreak candidate.lean} discharges \textbf{Input~1
+(Scale-Shell Extraction)} \emph{100\% unconditionally} in Lean~4.27, audits and eliminates all four
+vacuity / over-quantification traps, and establishes pure matrix-level Arakelov local-detector
+Gram-covolume reducers alongside the carry-tower functional reducers:
+\begin{enumerate}
+  \item \textbf{Second-stage vacuity audit \& four eliminated vacuity traps}
+    (\texttt{allOddScaleCalibratedWindow\_\allowbreak inhabited},
+    \texttt{not\_\allowbreak universal\_\allowbreak allOddScaleCalibrated\_\allowbreak carryTower},
+    \texttt{exists\_\allowbreak split\_\allowbreak gaussianPrime\_\allowbreak ge}):
+    \begin{itemize}
+      \item \emph{Trap 1 (Unconstrained weights)}: previously audited in
+        \texttt{CalibratedShtukaRHComparator\_\allowbreak candidate}.
+      \item \emph{Trap 2 (Frobenius class mixing)}: combining split ($p \equiv 1 \pmod 4$) and inert
+        ($p \equiv 3 \pmod 4$) odd primes in one shell doubles the Chebotarev density from
+        $\frac{1}{[\Q(i):\Q]} = \frac{1}{2}$ to $1$, exceeding $\frac{1}{2}\ln q$ in ZFC---exhibited
+        explicitly at $\alpha = 2 + i$ ($q = 5$), $X = 6$, $S = \{7, 11, 13, 17, 19, 23, 29\}$.
+      \item \emph{Trap 3 (Fixed-scale Chebyshev fluctuation)}: at a single fixed scale (e.g.\
+        $q = 5, X = 226$), normal $O(X^{-1/2})$ fluctuations can slightly exceed $\frac{1}{2}\ln q$.
+      \item \emph{Trap 4 (Critical-line Littlewood fluctuation)}: allowing $m = q^u$ up to $X^{1/2}$
+        without polynomial slack $X^{-\varepsilon}$ would permit Littlewood's
+        $\Omega_+(X^{-1/2}\ln\ln\ln X)$ critical-line oscillations to make $m\cdot\mathrm{margin}$
+        unbounded even under GRH.
+    \end{itemize}
+    To prevent all four traps simultaneously, \texttt{AsymptoticSplitCMShellFamily} fixes one single
+    Frobenius class ($p \equiv 1 \pmod 4$), enforces uniform sub-$\sqrt{X}$ slack
+    $\varepsilon \in (0, \tfrac{1}{2})$ with $1 \le u$ and $q^u \le X^{1/2 - \varepsilon}$, allows
+    arbitrarily large split CM prime norm $q \ge q_0$ (proved via $q = \mathrm{minFac}((2 K!)^2 + 1)$
+    and Fermat's two-squares theorem), and requires arbitrarily large amplified surplus
+    $q^u\cdot\mathrm{margin} \ge R_0$.
+  \item \textbf{Landau's non-negative Mellin propagation \& unconditional Input~1 discharge}
+    (\texttt{landau\_\allowbreak mellin\_\allowbreak nonneg\_\allowbreak differentiableOn},
+    \texttt{offLineZero\_\allowbreak forces\_\allowbreak positive\_\allowbreak splitPrime\_\allowbreak qShell\_\allowbreak excess},
+    \texttt{not\_\allowbreak RH\_\allowbreak forces\_\allowbreak asymptotic\_\allowbreak splitPrime\_\allowbreak cmShell\_\allowbreak family},
+    \texttt{not\_\allowbreak betaGRH\_\allowbreak forces\_\allowbreak asymptotic\_\allowbreak splitPrime\_\allowbreak cmShell\_\allowbreak family},
+    \texttt{not\_\allowbreak zetaRH\_\allowbreak forces\_\allowbreak asymptotic\_\allowbreak splitPrime\_\allowbreak cmShell\_\allowbreak family}):
+    Using the harmonic Gaussian sum $S_{\mathrm{hm}}(t) = \sum_{n \le t} \Lambda_{\Q(i)}(n)/n$,
+    the $q$-adic shell transform $\int_1^\infty (S_{\mathrm{hm}}(q t) - S_{\mathrm{hm}}(t) - \ln q)\,
+    t^{-(w+1)}\,dt$ equals $(q^w - 1)G(w) - \frac{\ln q}{w}$ on $\{\Rea w > 0\}$, where the double
+    pole at $w = 0$ ($s = 1 + w = 1$) cancels analytically via $\mathrm{dslope}(\mathrm{dslope}(q^\cdot, 0), 0)$
+    and real-axis analyticity propagates across $(\Rea\rho_0 - 1, \infty)$ via our unconditional
+    no-Siegel-zero theorem $\zeta_{\Q(i)}(\sigma) < 0$ on $(0, 1)$. If the shell difference were
+    bounded above by $C t^{\sigma_1 - 1}$, Landau's Taylor-series + Tonelli theorem would force
+    holomorphy at the off-line pole $w_0 = \rho_0 - 1$ (where $|q^{w_0}| = q^{\Rea\rho_0 - 1} < 1$,
+    so $q^{w_0} - 1 \ne 0$), a contradiction. Stripping prime powers $p^k$ ($k \ge 2$) and comparing
+    $\frac{\ln p}{p}$ to $d_p\ln p = \frac{p-1}{p^2}\ln p$ unconditionally discharges Input~1 for
+    coupled $\zeta$-RH $\wedge$ $\beta$-GRH, standalone $\beta$-GRH (with \emph{zero} class mixing,
+    since $\zeta(s)$ has no pole on $\tfrac{1}{2} < \Rea s < 1$), and standalone $\zeta$-RH.
+  \item \textbf{Formal GRH-compatibility / non-vacuity sandwich}
+    (\texttt{splitPrime\_\allowbreak subhalf\_\allowbreak cancellation\_\allowbreak refutes\_\allowbreak asymptotic\_\allowbreak cmShell\_\allowbreak family}):
+    Conversely, discrete Abel summation and the Mean Value Theorem on $x \mapsto x^{-(1-\sigma)}$
+    at $\sigma = \tfrac{1}{2} + \tfrac{\varepsilon}{2}$ prove directly in Lean~4.27 that GRH-level
+    split-prime cancellation $|\Theta_{\mathrm{split}}(N) - N| \le C_\sigma N^\sigma$
+    ($\forall \sigma \in (\tfrac{1}{2}, 1)$) forces $q^u\cdot\mathrm{margin} \le K\,X^{-\varepsilon/2} < 1$
+    at large $q_0$, proving $\neg\mathtt{AsymptoticSplitCMShellFamily}$. Thus
+    \texttt{AsymptoticSplitCMShellFamily} is provably \emph{forced} by any off-line zero and provably
+    \emph{false} under GRH.
+  \item \textbf{Native Arakelov local-detector Gram-covolume bound \& the single remaining open input}
+    (\texttt{arakelov\_\allowbreak localDetector\_\allowbreak gram\_\allowbreak slope\_\allowbreak bound},
+    \texttt{single\_\allowbreak hypothesis\_\allowbreak cm\_\allowbreak carryTower\_\allowbreak implies\_\allowbreak RH\_\allowbreak and\_\allowbreak betaGRH},
+    \texttt{single\_\allowbreak hypothesis\_\allowbreak cm\_\allowbreak carryTower\_\allowbreak implies\_\allowbreak standalone\_\allowbreak betaGRH},
+    \texttt{single\_\allowbreak hypothesis\_\allowbreak cm\_\allowbreak carryTower\_\allowbreak implies\_\allowbreak standalone\_\allowbreak zetaRH},
+    \texttt{single\_\allowbreak hypothesis\_\allowbreak arakelov\_\allowbreak localDetector\_\allowbreak implies\_\allowbreak RH\_\allowbreak and\_\allowbreak betaGRH}):
+    For any nonsingular global Gaussian-integer evaluation matrix $M \in M_k(\Z[i])$ ($\det M \ne 0$)
+    and coprime-to-$p$ local basis-change detectors $L_p, R_p \in M_k(\Z[i])$ exposing row
+    divisibilities $(p : \Z[i])^{e(p,i)} \mid (L_p M R_p)_{i,j}$, rational-prime norm doubling
+    $|\Norm(p^e)| = p^{2e}$ yields
+    \[
+      \sum_{p \in S}\Bigl(\sum_{i=1}^k e(p,i)\Bigr)\ln p
+      \;\le\; \ln\|\det M\|_{\C}
+      \;=\; \frac{1}{2}\ln\det(M_{\C}^\dagger M_{\C}),
+    \]
+    matching the unit-free per-step CM budget $\frac{1}{2}\ln q$ with zero factor-of-$2$ mismatch.
+    With Input~1 unconditionally proved, closing coupled $\zeta_{\Q(i)}$ ($\zeta$-RH $\wedge$ $\beta$-GRH),
+    standalone $\beta$-GRH, or standalone $\zeta$-RH is isolated to \textbf{one single vacuity-immune
+    open input (Input~2)}: constructing either \texttt{CMShtukaCarryTowerRealization} or a pure
+    matrix-level \texttt{ArakelovLocalDetectorWindowWitness} with bounded per-dimension overhead
+    $\le B_0$ on pure split-prime shells $(W, u)$ at $q \ge q_0$ and $q^u \le X^{1/2 - \varepsilon}$.
+\end{enumerate}
+
+\subsection{First-Principles Input 2 Engines: CM Residue-Tower Isomorphism, Rectangular Arakelov Minors, Closed-Form Aperture \& Hall Unfolding, and Three-Stage Frobenius Cascade}
+Module \texttt{ArakelovSubmodularCarry\_\allowbreak candidate.lean} discharges the foundational
+algebraic, linear-algebraic, integral-geometric, combinatorial, and cascade-decay theorems governing
+Input~2 from first principles on $v^2 = u^3 - u$ ($\Z[i]$):
+\begin{enumerate}
+  \item \textbf{CM residue-tower ring isomorphism $\Z/q^j\Z \simeq \Z[i]/(\alpha^j)$ \&
+    characteristic-independent zero-share cut-rank}
+    (\texttt{isCoprime\_\allowbreak cmSplitPrime\_\allowbreak star},
+    \texttt{intCast\_\allowbreak mem\_\allowbreak cmPrimePowIdeal\_\allowbreak iff},
+    \texttt{ramified\_\allowbreak two\_\allowbreak cmIdeal\_\allowbreak inter\_\allowbreak int\_\allowbreak counterexample},
+    \texttt{cmResidueTowerRingEquiv},
+    \texttt{zeroSumShareCutMatrix\_\allowbreak rank\_\allowbreak eq\_\allowbreak card\_\allowbreak over\_\allowbreak any\_\allowbreak field}):
+    For every split Gaussian prime $\alpha \in \Z[i]$ of odd prime norm $q = \Norm(\alpha)$ ($q \ne 2$),
+    explicit B\'ezout coprimality $\gcd(2\,\Ima\alpha, q) = 1$ proves $\operatorname{IsCoprime}(\alpha^j, \bar{\alpha}^j)$
+    in $\Z[i]$ and $(\alpha^j) \cap \Z = q^j\Z$ for all $j \ge 0$, inducing a canonical ring
+    isomorphism $\Z/q^j\Z \simeq \Z[i]/(\alpha^j)$ (contrasted with the ramified failure at $q = 2,
+    \alpha = 1 + i, j = 2$, where $(1 + i)^2 = 2i \mid 2$ while $4 \nmid 2$). Moreover, across any
+    proper bipartition $(\iota_1, \iota_2)$ of additive shares over \emph{any} finite abelian group $G$
+    (including $G = \Z[i]/(\alpha^N) \simeq \Z/q^N\Z$ of order $q^N$), the zero-sum transition matrix
+    factors through $G$ via $0$--$1$ matrices and embeds a $|G| \times |G|$ identity minor of
+    determinant~$1$, so its rank over $\Q(i)$ and over $\F_q$ are both identically $|G|$ with zero
+    characteristic-$q$ loss.
+  \item \textbf{Rectangular Hermitian Gram--Hadamard bound \& Cauchy--Binet / Bost--Arakelov minor filtration}
+    (\texttt{complex\_\allowbreak rectangular\_\allowbreak gram\_\allowbreak hadamard\_\allowbreak bound},
+    \texttt{cauchy\_\allowbreak binet\_\allowbreak diagonal\_\allowbreak minor\_\allowbreak divisibility},
+    \texttt{unit\_\allowbreak entry\_\allowbreak congruent\_\allowbreak matrix\_\allowbreak adelic\_\allowbreak gap},
+    \texttt{rectangular\_\allowbreak arakelov\_\allowbreak minor\_\allowbreak slope\_\allowbreak bound}):
+    Orthogonal projection in \texttt{EuclideanSpace $\C$ (Fin $n$)} proves
+    $0 \le \det(M M^\dagger) \le \prod_{i < r}\sum_{j < n}\|M_{i,j}\|^2$ for arbitrary rectangular
+    $r \times n$ complex matrices. Combined with multilinear Cauchy--Binet minor divisibility on
+    $(L_p)^{\mathrm{adj}} U = \det(L_p)\,U$, any $r \times r$ minor $\Delta$ of a rectangular shtuka
+    operator $U \in M_{m \times n}(\Z[i])$ whose reduction modulo $\alpha$ is nonsingular satisfies
+    $\alpha \nmid \Delta$, $\Delta \ne 0$, and
+    \[
+      \sum_{p \in S}\frac{E(p)}{r}\ln p \;\le\; \frac{1}{r}\ln\|\Delta\|_{\C} \;\le\; \ln H_{\mathrm{row}},
+    \]
+    certified in miniature on $U_p = \bigl(\begin{smallmatrix}1 & 1\\ 1 & 1+p\end{smallmatrix}\bigr)$
+    (every entry a unit mod~$p$, yet unimodular detectors expose $\mathrm{diag}(1, p)$ with
+    $v_p(|\Norm(\det U_p)|) = 2$ while keeping $\det U_p \in (\Z/q\Z)^\times$).
+  \item \textbf{Submodular support split, closed-form aperture / reflection / fan-split integrals, \& Hall outer-product matchings}
+    (\texttt{submodular\_\allowbreak support\_\allowbreak split\_\allowbreak identity},
+    \texttt{fan\_\allowbreak split\_\allowbreak quadrant\_\allowbreak overlap\_\allowbreak exact\_\allowbreak and\_\allowbreak bound},
+    \texttt{cmApertureDelta\_\allowbreak integral\_\allowbreak and\_\allowbreak lower\_\allowbreak bound},
+    \texttt{unfoldedReflection\_\allowbreak mirror\_\allowbreak integral\_\allowbreak and\_\allowbreak tail\_\allowbreak bound},
+    \texttt{regular\_\allowbreak bipartite\_\allowbreak exists\_\allowbreak bijection},
+    \texttt{fullRowRank\_\allowbreak outerProduct\_\allowbreak bijection}):
+    Proves the exact submodular excess identity $\max(h_U, h_A) + \max(h_U, h_B) - h_U - \max(h_U, h_A, h_B)
+    = \max(\min(h_A, h_B) - h_U, 0)$, evaluates the quadrant fan-split overlap
+    $\int_0^{\pi/2}\max(2 D_0\cos\varphi - L\sin\varphi, 0)\,d\varphi = \sqrt{L^2 + 4 D_0^2} - L \le 2 D_0^2 / L$,
+    evaluates the CM carry aperture
+    \[
+      \Delta \;=\; \frac{1}{2}\int_2^3 \frac{dt}{(1 + t^2)^{3/2}}
+      \;=\; \frac{1}{2}\left(\frac{3}{\sqrt{10}} - \frac{2}{\sqrt{5}}\right) \;>\; \frac{1}{38} \;>\; 0,
+    \]
+    and evaluates the unfolded mirror-reflection integral $\frac{1}{2}\int_1^T \frac{u - 1}{(1+u^2)^{3/2}}\,du
+    = \frac{1}{2}\bigl(\sqrt{2} - \frac{T+1}{\sqrt{T^2+1}}\bigr)$ with tail $\le \frac{1}{2T}$. From
+    Mathlib's Hall Marriage Theorem, we prove regular bipartite matchings and right-$\mathrm{GL}_L(\F)$
+    transitivity on full-row-rank $d \times L$ matrices over any finite field $\F$ ($1 \le d$,
+    $2d \le L$), yielding an exact bijection $\sigma_v$ with $A(\sigma_v A)^{\mathsf{T}} = v v^{\mathsf{T}}$
+    for every $v \in \F^d$ (including $v = 0$).
+  \item \textbf{Convex carry extrapolation, three-share $\Z[i]$ carry box entropy, three-stage Frobenius cascade, \& concrete digit-circuit reducers}
+    (\texttt{convex\_\allowbreak carry\_\allowbreak extrapolation\_\allowbreak lower\_\allowbreak bound},
+    \texttt{threeShare\_\allowbreak cmCarry\_\allowbreak norm\_\allowbreak and\_\allowbreak box\_\allowbreak entropy},
+    \texttt{threeStage\_\allowbreak frobenius\_\allowbreak cascade\_\allowbreak bound},
+    \texttt{CMDigitCircuitTowerData},
+    \texttt{single\_\allowbreak hypothesis\_\allowbreak cmDigitCircuit\_\allowbreak implies\_\allowbreak RH\_\allowbreak and\_\allowbreak betaGRH}):
+    Proves secant extrapolation $D(1) \ge D(\tau)/\tau$ with balanced $\tau = R^{-1/2}$ error decay
+    $\le (C_{\mathrm{err}} + I_F\ln q)/\sqrt{R}$, bounds the three-share algebraic-integer carry
+    $C = (w - U_1 - U_2 - U_3)/\alpha^N \in \Z[i]$ inside \texttt{gaussianIntNormBox} of logarithmic
+    size $\le 2\ln(2 R_{\mathrm{carry}} + 1)$, proves three-stage Frobenius cascade suppression
+    $B_3 e^{-r_3/2}/r_3 \le C_3 / (3 m\ln m)$ across $B_3 \le C_3 m^2$ Stage-3 batches, and reduces
+    \texttt{CMShtukaCarryTowerRealization} directly to concrete \texttt{CMDigitCircuitTowerData}
+    instantiation across pure split-prime shells $(W, u)$.
+\end{enumerate}
+
+\section{Active-Frontier Lean~4.27 Module Inventory \& Axiom Audit}
+
+All sixteen RH/multiplicity active-frontier modules (together with seven companion rank-2 parallax BSD
+modules documented in \texttt{rank2\_shtuka\_bsd\_parallax\_proposal.pdf} and the twin-prime martingale
+module, for 24 active-frontier modules total) reside in \texttt{ShtukaMultiplicity/} under
+\texttt{namespace F1.ThetaLinkModel}, build with \texttt{exit code 0} and \texttt{0} warnings, and
+have zero imports of the six archived \texttt{[NON-FRONTIER]} pre-pivot files.
+
+{\small
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.49\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\toprule
+\textbf{Active Frontier Module} & \textbf{Core Formalized Results} & \textbf{Axiom Footprint} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Active Frontier Module} & \textbf{Core Formalized Results} & \textbf{Axiom Footprint} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+\texttt{LambertConjugateGram} &
+  $g(t)F(t) = 1$; two-branch Lambert decode across $1$; strict $2\times 2$ Hadamard Gram
+  compression at $(z_k, \bar{z}_k)$ &
+  Standard 3 \\
+\texttt{LemniscatePrime\-Placement} &
+  Fixed-point collapse to $(1,0) \in E[2]$; injective bottom-edge prime placement $P_p$;
+  torus $[n]$ primality; $\tau_p$ vs.\ $[p]$ defect &
+  Standard 3 \\
+\texttt{CayleyTreeTwoLeg\-Shtuka} &
+  Cayley $-4 \bmod p$ \& Gauss trace congruences; shared radius $e^{-a_p} = p^{-1/(p-1)}$;
+  two-leg shtuka counts on $\C/\Z[i]$ &
+  Standard 3 \\
+\texttt{QuadraticCharDwork} &
+  Twisted degree-$p$ Dwork $+1$ jump on $\Z[\sqrt{-d}]$ \& \texttt{HalfQuadInt} covering all
+  primes $p \ge 2$; Galois stream projectors &
+  Standard 3 \\
+\texttt{UnitCircleCM\-Dichotomy} &
+  Unit-circle $j = 1728$ ($\lambda = -1$) vs.\ $j = 0$ ($\lambda = e^{\pm i\pi/3}$); real fiber
+  selection; $\Gamma(\tfrac{1}{4}), \Gamma(\tfrac{1}{3})$ periods; $\gcd(64,27)=1$ &
+  Standard 3 / \texttt{propext} \\
+\texttt{PolyaLambdaRing\-Multiplicity} &
+  Borger $\Lambda$-ring P\'olya lift; Witt $p^r$ congruences; Otter radius $p=2$ exclusion;
+  CM $p^r$ lifts; Belyi--Beta \& Stepanov--Bombieri two-leg multiplicity; Arakelov comparator &
+  Standard 3 / \texttt{propext} \\
+\texttt{AbsoluteShtukaJet\-Tower} &
+  Iterated \& chained two-leg shtuka towers; Dwork--Witt--Borger Weil ghost congruences; Buium's
+  CM jet $\delta_p$ ($\ker\delta_p = \F_{1^4}$); global multi-prime Siegel--Hasse $p^m$ jet &
+  Standard 3 \\
+\texttt{GaussianDedekind\-ExplicitOscillation} &
+  Parametric Mellin step-integral analyticity; $\beta(\sigma)>0$, $\zeta(\sigma)<0$,
+  $\zeta_{\Q(i)}(\sigma)<0$ on $(0,1)$; unconditional Chebyshev \& first-power split-prime oscillation &
+  Standard 3 \\
+\texttt{ConjugateSimplex\-BelyiMultiplicity} &
+  Artin--Hasse second-ghost slope $d_p = (p-1)/p^2$; closed-form conjugate simplex $\det E_M(u,v)$
+  \& all-odd-primes CM divisibility; CM-radix $q=\Norm(\alpha)$ power sharing; Belyi--Beta idempotent filter &
+  Standard 3 \\
+\texttt{CalibratedShtuka\-RHComparator} &
+  Single-hypothesis split-prime RH reduction; vacuity audit of unconstrained windows; calibrated
+  CM-Dwork window \texttt{CalibratedCMDworkPrimeWindow} \& toolkit assembly &
+  Standard 3 \\
+\texttt{DecoupledBetaZeta\-Explicit} &
+  Hurwitz prime-rail decomposition; standalone $\beta$-GRH ($|\vartheta_{\chi_4}(N)| \le C_\sigma N^\sigma$)
+  \& standalone $\zeta$-RH ($|\vartheta(N) - N| \le C_\sigma N^\sigma$) oscillation reductions &
+  Standard 3 \\
+\texttt{CanonicalShtuka\-Routes} &
+  Four-route benchmark: CM twist coset ceiling; DFT/dilation intertwining \& $d^{2m-2}$ cost;
+  $b_{(p+1)/2}(X)$ global CM Frobenius lift; noncommutative Belyi--Beta \& 3-window slope cancellation &
+  Standard 3 \\
+\texttt{AssembledShtuka\-Multiplicity} &
+  Unit-free $\Z[i]$ $\alpha^j$-rounding ($\delta_z = 0$); dual-modulus keep/correction \& one-slot
+  window annihilation; Legendre--Fenchel activation decay across all odd primes; carry-tower reducers &
+  Standard 3 \\
+\texttt{FrobeniusShell\-Arakelov} &
+  Class-mixing vacuity audit; Landau real-axis Mellin propagation; unconditional Input~1 $(q^w - 1)$
+  shell extraction; GRH non-vacuity sandwich; Arakelov local-detector Gram bound \& 1-hypothesis reducers &
+  Standard 3 \\
+\texttt{ArakelovSubmodular\-Carry} &
+  $\Z/q^j\Z \simeq \Z[i]/(\alpha^j)$; char-free zero-share rank $= |G|$; rectangular Bost--Arakelov
+  minors; aperture $\Delta > 1/38$ \& reflection integrals; Hall $A(\sigma_v A)^{\mathsf{T}} = v v^{\mathsf{T}}$;
+  convex carry, $\Z[i]$ carry box, 3-stage cascade, \& digit-circuit reducers &
+  Standard 3 / \texttt{propext} \\
+\texttt{IntrinsicShtuka\-FrontierBridge} &
+  Top-level active-frontier synthesis theorems importing only the intrinsic frontier modules above &
+  Standard 3 \\
+\end{longtable}
+}
+\noindent\footnotesize\emph{Note}: ``Standard 3'' denotes Lean~4's standard foundational axiom triple
+\texttt{[propext, Classical.choice, Quot.sound]} verified via \texttt{\#print axioms}; zero custom
+axioms, zero \texttt{Lean.ofReduceBool}, and zero placeholders appear anywhere in the codebase.
+
+\end{document}

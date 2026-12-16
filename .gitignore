@@ -1,2 +1,32 @@
+# Lean 4 build & cache artifacts
 .build/
+.lake/
+build/
+*.olean
+*.ilean
+*.trace
+*.hash
+
+# LaTeX auxiliary artifacts (keep .tex and compiled .pdf tracked)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.nav
+*.snm
+*.vrb
+
+# Python / scratch / OS / editor files
 .DS_Store
+__pycache__/
+*.pyc
+.venv/
+*.swp
+*~

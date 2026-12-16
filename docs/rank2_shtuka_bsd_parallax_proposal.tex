@@ -1,0 +1,568 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{microtype}
+\newcommand{\lcode}[1]{\texttt{\frenchspacing\allowbreak #1}}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black,citecolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{proposal}{Proposed Addition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Sht}{\operatorname{Sht}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Mat}{\operatorname{M}}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\nrd}{\operatorname{nrd}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Sha}{\operatorname{Sha}}
+
+\title{\textbf{Rank-2 and Quaternionic Absolute Shtukas}\\[4pt]
+\large Two-Curve CM Parallax, Supersingular Quaternion Orders,\\
+Localized $\Z_{(p)}$ Buium Jets, and an Executed Benchmark on \texttt{389a1} Toward BSD}
+\author{Collaborator Research Proposal (v3, Jacquet--Langlands \& 4-Class Synthesis)\\
+\small \texttt{geminiLean / ShtukaMultiplicity}\\
+\footnotesize \texttt{RankTwoParallaxShtukaBSD} $\cdot$ \texttt{JacquetLanglandsRootParallaxBSD}}
+\date{December 15, 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Our Absolute Shtuka construction on $g(z) = e^z / z$ began in \emph{rank~$1$}: a line bundle over a
+single complex-multiplication (CM) ring ($\Z[i]$ on the lemniscatic curve
+$E_{\mathrm{lem}} : v^2 = u^3 - u$, $j = 1728$, or $\Z[\omega]$ on the minimal equianharmonic curve
+$E_{\mathrm{eq}}^{\min} : v^2 + v = u^3$, $j = 0$) modified at a two-leg pair $(\mathcal{O}, P_p)$.
+Moving from Dedekind/CM $L$-functions toward the Birch and Swinnerton-Dyer (BSD) conjecture exposes
+three concrete walls: (i)~an abelian rank-$1$ CM carrier cannot carry the $\GL_2$ Hecke action of a
+non-CM modular curve $E/\Q$; (ii)~at an inert/supersingular prime $p$, the CM endomorphism and
+$\F_p$-Frobenius generate the definite quaternion algebra $B_{p,\infty}$ ramified at $p$ and $\infty$,
+which admits \emph{no} $2$-dimensional representation over $\Q$ or $\R$; and (iii)~for analytic rank
+$r \ge 2$, evaluating a balanced $r$-leg divisor $\sum_{i=1}^r \mu_i P_i$ in an abelian group
+collapses to a single point (mirroring $\Spec\Z \times \Spec\Z = \Spec\Z$).
+
+Incorporating sharp collaborator feedback, quaternionic and Clifford-wedge structures from
+\texttt{conway/FLT} and \texttt{conway/functionsOneVariable}, and Yun--Zhang's multi-leg $\PGL_2$
+shtuka Taylor expansion (\emph{Ann.\ of Math.}\ 186, 2017), this revised proposal establishes:
+\begin{enumerate}
+  \item \textbf{$\GL_2$ Companion Parallax vs.\ Quaternionic Supersingular Carriers}: Pushing
+    $J_4$ ($j = 1728$) and $\Omega_3$ ($j = 0$) into $\Mat_2(\Z)$ generates $\SL_2(\Z)$ and gives a
+    unimodular $\Z$-basis $(I_2, J_4, \Omega_3, J_4\Omega_3) \simeq_{\Z} \Mat_2(\Z)$, with explicit
+    separation between companion-basis coordinates ($\Omega_3 - J_4 = E_{22}$) and $\GL_2$-conjugation
+    invariants ($\tr$, $\det$, $\det(I_2 - \Phi)$). At inert CM primes, we prove the $\Mat_2(\R)$
+    no-go theorem ($M J_4 = -J_4 M \implies M^2 = (x^2 + y^2)I_2 \ne -p I_2$) and formalize the true
+    rank-$4$ integral quaternion carriers $\HH[\Z, -1, -p]$ ($p \equiv 3 \bmod 4$) and Bourbaki's
+    $\HH[\Z, -1, 1, -p]$ ($p \equiv 2 \bmod 3$, including $p = 2$), proving
+    $\nrd(\varphi - 1) = p + 1 = \#E(\F_p)$ directly against Mathlib \texttt{WeierstrassCurve} point
+    counts, alongside Hurwitz quaternion unit synthesis in $B_{2,\infty}$.
+  \item \textbf{Localized $\Z_{(p)}$ Rational-Point Buium Jets \& Genuine $L$-Functions}: We upgrade
+    Weierstrass Buium $1$-jet prolongations from finite integral point sets to \emph{arbitrary
+    rational points} $(x, y) \in E(\Q)$ (including all infinite-order Mordell--Weil multiples), and
+    bind our conductor-$12$ characters to genuine entire Mathlib \texttt{DirichletCharacter.LFunction}s.
+  \item \textbf{Executed Benchmark on Rank-2 Non-CM Curve \texttt{389a1}}: We run the complete test
+    on $E = \text{\texttt{389a1}}$ ($y^2 + y = x^3 + x^2 - 2x$, rank~$2$), demonstrating: (a)~exact
+    two-prime Eisenstein-ideal B\'ezout projection $\mathcal{E}_3 - \mathcal{E}_2 = I + T_2 - T_3$
+    on the $33$-dimensional modular-symbol space $M_2(389)^+$; (b)~a live quadratic-twist parallax
+    where $\chi_4$ ($\Q(i)$) forces root number $\epsilon = -1$ and $L(E \otimes \chi_4, 1) = 0$,
+    whereas our partner CM character $\chi_3$ ($\Q(\sqrt{-3})$) flips $\epsilon = +1$ and gives
+    $L(E \otimes \chi_3, 1) = 2\,\Omega_{E_{-3}} \ne 0$; and (c)~exact Mazur--Tate--Teitelbaum
+    agreement between the $2 \times 2$ $p$-adic height Gram regulator $\Reg_p(E)$ and $L_p''(E, 1)$
+    across all four mod-$12$ classes $p \in \{5, 7, 11, 13\}$.
+\end{enumerate}
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+% ============================================================================
+\section{Rank-2 \texorpdfstring{$\GL_2$}{GL2} Parallax and Rank-4 Supersingular Quaternion Carriers}
+% ============================================================================
+
+Start from the special values of our comparison map $g(z) = e^z / z$ (with reciprocal
+$F(z) = z e^{-z}$) and Yun--Zhang's double-coset orbital matrix (\S3.1, Eq.~(3.2)):
+\begin{equation}\label{eq:orbital-gamma}
+  \gamma(u) \;=\; \begin{pmatrix} 1 & u \\ 1 & 1 \end{pmatrix} \;\in\; \Mat_2(R),
+  \qquad \det \gamma(u) \;=\; 1 - u, \qquad \bigl(\gamma(u) - I_2\bigr)^2 \;=\; u\,I_2.
+\end{equation}
+Evaluating $(\gamma(u) - I_2)^2 = u\,I_2$ across the intrinsic loci of $g(z)$ maps out four regimes:
+\begin{enumerate}
+  \item \textbf{Cuspidal boundary $u = 0$}: $\gamma(0)$ is lower unipotent ($\det = 1$,
+    $(\gamma(0) - I_2)^2 = 0$).
+  \item \textbf{Fixed-point rail $u = 1$ ($e^z = z$)}: $\det \gamma(1) = 0$ and
+    $(\gamma(1) - I_2)^2 = I_2$ (split torus $\Q \times \Q$).
+  \item \textbf{Unit-circle CM rails ($j = 1728$ and $j = 0$)}: At $u = -1$ ($e^z = -z$, $\lambda = -1$),
+    $J_4 := \gamma(-1) - I_2 = \begin{psmallmatrix}0 & -1\\1 & 0\end{psmallmatrix} \in \SL_2(\Z)$
+    satisfies $J_4^2 = -I_2$ and embeds $\Z[i] \hookrightarrow \Mat_2(\Z)$ via
+    $a + bi \mapsto a I_2 + b J_4$ ($\det = a^2 + b^2$). At $\lambda = e^{\pm i\pi/3}$ ($j = 0$),
+    $\Omega_3 := \begin{psmallmatrix}0 & -1\\1 & 1\end{psmallmatrix} \in \SL_2(\Z)$ satisfies
+    $\Omega_3^2 - \Omega_3 + I_2 = 0$, $(2\Omega_3 - I_2)^2 = -3 I_2$, and embeds the maximal
+    Eisenstein order $\Z[\omega] \hookrightarrow \Mat_2(\Z)$ via $a + b\omega \mapsto a I_2 + b\Omega_3$
+    ($\det = a^2 + ab + b^2$).
+  \item \textbf{Archimedean prime locus $u_p = g(a_p) > e > 1$ ($a_p = \frac{\ln p}{p-1}$)}:
+    $\det\gamma(u_p) = 1 - u_p < 0$ and $(\gamma(u_p) - I_2)^2 = u_p I_2$ lies in the hyperbolic
+    split sector $u > 1$, encoding the two real Tree/Lambert-$W$ branches $-W_0(-x_p) = a_p$ and
+    $-W_{-1}(-x_p) = p a_p$.
+\end{enumerate}
+
+\subsection{Unimodular CM-Parallax Basis vs.\ Conjugation-Invariant Observables}
+
+Viewed separately in rank~$1$, $\Z[i]$ and $\Z[\omega]$ are abelian. Placed together in $\Z^2$,
+$J_4$ and $\Omega_3$ are the classical elliptic generators $S$ and $ST$ of $\SL_2(\Z)$ (fixing $i$
+and $\rho = e^{2\pi i/3}$ on the upper half-plane), and span $\Mat_2(\Z)$ integrally:
+
+\begin{theorem}[Unimodular CM-Parallax Basis \& $\GL_2$-Invariance; Lean-verified]
+\label{thm:rank2-parallax}
+Let $J_4 = \begin{psmallmatrix}0 & -1\\1 & 0\end{psmallmatrix}$ and
+$\Omega_3 = \begin{psmallmatrix}0 & -1\\1 & 1\end{psmallmatrix}$. Then:
+\begin{enumerate}
+  \item \textbf{Modular generation \& basis}: $T := -J_4\Omega_3 = \begin{psmallmatrix}1 & 1\\0 & 1\end{psmallmatrix}$
+    gives $\langle J_4, \Omega_3 \rangle = \SL_2(\Z)$, $P_{\mathrm{par}} := \Omega_3 - J_4 = E_{22} =
+    \begin{psmallmatrix}0 & 0\\0 & 1\end{psmallmatrix}$ is idempotent ($P_{\mathrm{par}}^2 = P_{\mathrm{par}}$),
+    and $(I_2, J_4, \Omega_3, J_4\Omega_3)$ is a $\Z$-basis of $\Mat_2(\Z)$.
+  \item \textbf{Companion Coordinates vs.\ Basis-Free $\GL_2$-Invariants}: Writing a quadratic
+    characteristic operator ($X^2 - a_p X + p$) in companion form
+    $\Phi_{p,a_p} = \begin{psmallmatrix}0 & -p\\1 & a_p\end{psmallmatrix} \in \Mat_2(\Z)$ yields the
+    companion-basis expansion
+    \begin{equation}\label{eq:frob-parallax}
+      \Phi_{p,a_p} \;=\; (p - 1)(I_2 - T) \;+\; J_4 \;+\; a_p\,\bigl(\Omega_3 - J_4\bigr).
+    \end{equation}
+    While the individual coefficients in~\eqref{eq:frob-parallax} depend on the choice of companion
+    basis (since $\Omega_3 - J_4 = E_{22}$ reads the $(2,2)$ entry in that basis), for \emph{every}
+    change of basis $U \in \GL_2(R)$ over any commutative ring $R$ (\texttt{mat2\_conj\_invariance}),
+    \[
+      \tr(U \Phi U^{-1}) \;=\; \tr(\Phi) \;=\; a_p, \quad
+      \det(U \Phi U^{-1}) \;=\; \det(\Phi) \;=\; p, \quad
+      \det(I_2 - U \Phi U^{-1}) \;=\; p + 1 - a_p.
+    \]
+\end{enumerate}
+\end{theorem}
+
+\subsection{Supersingular CM Primes Require Rank-4 Quaternion Orders}
+
+In v1 of this note, an imprecise remark suggested using $\Phi_{p,0} = \begin{psmallmatrix}0 & -p\\1 & 0\end{psmallmatrix}$
+alongside $J_4$ in $\Mat_2(\Z)$ as the inert-prime Frobenius of $E_{\mathrm{lem}}$ at
+$p \equiv 3 \pmod 4$. As our collaborator rightly pointed out, on $E_{\mathrm{lem}}/\F_p$ at
+$p \equiv 3 \pmod 4$ the $\F_p$-Frobenius $\varphi$ \emph{anticommutes} with $[i]$ ($\varphi \circ [i]
+= [-i] \circ \varphi$ since $i^p = -i$ in $\F_{p^2}$, with $\varphi^2 = -p$), whereas $\Phi_{p,0} J_4
+= \mathrm{diag}(-p, -1) \ne \mathrm{diag}(-1, -p) = J_4 \Phi_{p,0}$. The obstruction is geometric and
+absolute: $[i]$ and $\varphi$ generate the definite quaternion algebra $B_{p,\infty} = (-1, -p)_{\Q}$
+ramified at $p$ and $\infty$, which cannot embed into $\Mat_2(\R)$.
+
+Drawing on Mathlib's 4-parameter Bourbaki quaternion algebra $\HH[R, c_1, c_2, c_3]$ ($i^2 = c_1 + c_2 i$,
+$j^2 = c_3$, $j i = (\mathrm{star}\,i)\,j$) and the Hurwitz quaternion formalization in
+\texttt{conway/FLT/FLT/Data/Hurwitz.lean}, we prove both the $\Mat_2(\R)$ no-go theorem and the exact
+rank-$4$ integral quaternion-order identities bound directly to Mathlib's \texttt{WeierstrassCurve}
+point sets:
+
+\begin{theorem}[Definite Quaternion Obstruction \& Supersingular Quaternion Orders; Lean-verified]
+\label{thm:supersingular-quaternions}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{No-go in $\Mat_2(\R)$ (\texttt{no\_real\_mat2\_anticommutes\_cmGaussian\_sq\_neg\_pos})}:
+    Every real matrix $M \in \Mat_2(\R)$ satisfying $M J_4 = -J_4 M$ has the symmetric traceless form
+    $M = \begin{psmallmatrix}x & y\\y & -x\end{psmallmatrix}$ with $M^2 = (x^2 + y^2)I_2$, so
+    $M^2 \ne -p I_2$ for every $p > 0$.
+  \item \textbf{Lemniscatic inert primes $p \equiv 3 \pmod 4$ in $\HH[\Z, -1, -p]$}:
+    In the rank-$4$ $\Z$-order $\HH[\Z, -1, -p]$, $i_q = \langle 0, 1, 0, 0 \rangle$ and
+    $\varphi_q = \langle 0, 0, 1, 0 \rangle$ satisfy $i_q^2 = -1$, $\varphi_q^2 = -p$,
+    $\varphi_q i_q = -i_q \varphi_q$, and reduced norm
+    \begin{align*}
+      \nrd(\varphi_q - 1) &\;=\; p + 1 \;=\; \#E_{\mathrm{lem}}^{\mathrm{aff}}(\F_p) + 1
+      \;=\; \#E_{\mathrm{lem}}(\F_p), \\
+      \nrd(\varphi_q^2 - 1) &\;=\; (p + 1)^2 \;=\; \#E_{\mathrm{lem}}(\F_{p^2}).
+    \end{align*}
+  \item \textbf{Equianharmonic inert primes $p \equiv 2 \pmod 3$ (including $p = 2$) in $\HH[\Z, -1, 1, -p]$}:
+    In Bourbaki's quaternion order $\HH[\Z, -1, 1, -p]$ ($c_1 = -1, c_2 = 1, c_3 = -p$), the
+    elements $\omega_q = \langle 0, 1, 0, 0 \rangle$ and $\varphi_q = \langle 0, 0, 1, 0 \rangle$
+    satisfy $\omega_q^2 - \omega_q + 1 = 0$, $\varphi_q^2 = -p$, the Galois twist
+    $\varphi_q \omega_q = (\mathrm{star}\,\omega_q)\varphi_q = (1 - \omega_q)\varphi_q$, and---with
+    zero $\tfrac{1}{2}$ denominators even at $p = 2$---
+    \[
+      \nrd(\varphi_q - 1) \;=\; p + 1 \;=\; \#E_{\mathrm{eq}}^{\min,\mathrm{aff}}(\F_p) + 1
+      \;=\; \#E_{\mathrm{eq}}^{\min}(\F_p).
+    \]
+  \item \textbf{Hurwitz quaternion synthesis at $p = 2$ ($B_{2,\infty} = \HH[\Q, -1, -1]$)}:
+    Inside $B_{2,\infty}$ (the supersingular endomorphism algebra at $p = 2$), the Gaussian unit $i$
+    ($i^2 = -1$) and the Hurwitz unit $\omega_H = \frac{-1 + i + j + k}{2}$ ($\omega_H^2 + \omega_H + 1 = 0$,
+    $\nrd(\omega_H) = 1$, $\omega_H i = j\omega_H$) coexist inside the maximal Hurwitz order of
+    $24$ units ($\SL_2(\F_3)$).
+\end{enumerate}
+\end{theorem}
+
+% ============================================================================
+\section{Six Hardened Architectural Additions Toward BSD}
+% ============================================================================
+
+We retain the six-addition program from v1, sharpened so that every algebraic mechanism proved in
+Lean~4.27 is cleanly separated from the open global geometric bridges over $\Q$.
+
+% ----------------------------------------------------------------------------
+\begin{proposal}[Rank-1 CM Torus $\to$ Rank-2 $\GL_2$ Pushforward ($\mathcal{E} = \nu_*\mathcal{L}$)]
+Embed the abelian CM rings $\Z[i]$ and $\Z[\omega]$ into $\Mat_2(\Z)$ via \texttt{gaussToRankTwo} and
+\texttt{eisensteinToRankTwo}, modelling the local algebra of pushing a rank-$1$ CM shtuka forward to
+a middle-dimensional \emph{Heegner--Drinfeld cycle} inside rank-$2$ $\GL_2/\PGL_2$ shtukas.
+\end{proposal}
+\textbf{Scope \& Justification:} Lean verifies the exact ring homomorphisms $\Z[i] \hookrightarrow
+\Mat_2(\Z)$ and $\Z[\omega] \hookrightarrow \Mat_2(\Z)$ with $\det = \Norm_{K/\Q}$, the integral
+spanning $\Mat_2(\Z) \simeq_{\Z} \Z^4$, and $\GL_2$-conjugation invariance (\texttt{mat2\_conj\_invariance}).
+Over $\F_q(C)$, Yun--Zhang use $\nu_*\mathcal{L}$ to project Heegner--Drinfeld cycles onto any
+non-CM cuspidal $\GL_2$ eigenform $f_E$; constructing the corresponding $r \ge 2$ cycle over $\Q$ is
+Milestone~A.
+
+% ----------------------------------------------------------------------------
+\begin{proposal}[Balanced $r$-Leg Signed Divisors vs.\ Non-Abelian $\Sht_{\PGL_2}^r$ Modifications]
+Generalize two-leg modifications $(\mathcal{O}, P_p)$ to balanced $r$-leg signed tuples
+($r = 2m$, $\mu_i \in \{\pm 1\}$, $\sum_{i=1}^r \mu_i = 0$).
+\end{proposal}
+\textbf{Scope \& Justification:} In any \emph{abelian} group $A$ (such as a single period torus
+$\C/\mathcal{O}_K$), $\sum_{i=1}^r \mu_i P_i$ is origin-invariant under $P_i \mapsto P_i + O_0$ but
+sums to \emph{one} element of $A$, so the fiber count of $\varphi(Q) = \sum_{i=1}^r \mu_i P_i$ is
+$\#E(\F_p)$ independently of $r$---an algebraic restatement of the $\Spec\Z \times \Spec\Z = \Spec\Z$
+rank-$1$ collapse! How do Yun and Zhang escape this collapse? In Yun--Zhang (Lemma~5.13, Prop.~6.13,
+and \S8.1), the $r$ legs do \emph{not} add inside a single abelian group before intersecting: they
+parametrize a $2r$-dimensional \emph{non-abelian} moduli stack $\Sht_G^r$ over $C^r$, on whose
+$d$-fold double-cover fibers $\{\pm 1\}^d$ each leg acts separately by the sheet-flip operator $T_d$,
+producing the $r$-fold eigenvalue $(d - 2|S|)^r$ (\texttt{yunZhangFlipOp\_iter\_eigenvalue}) matching
+$\bigl(\tfrac{d}{ds}\bigr)^r q^{(d-2j)s}\big|_{s=0} = (\log q)^r(d - 2j)^r$. Realizing a non-collapsing
+$r$-leg base over $\Q$ requires either Fargues--Fontaine $(X_{\mathrm{FF}})^r$ or Buium jets
+(Proposal~5 / Milestone~A).
+
+% ----------------------------------------------------------------------------
+\begin{proposal}[Conductor-$12$ Biquadratic Auxiliary-Field Parallax \& Root-Number Twist Toggle]
+Use the conductor-$12$ character quartet $\{1_{12}, \chi_4^{(12)}, \chi_3^{(12)}, \chi_{12}\}$
+(backed by genuine entire Mathlib \texttt{DirichletCharacter.LFunction}s for $\chi_3$ and $\chi_{12}$
+in \texttt{conductor12\_dirichlet\_LFunctions\_entire}) not to alter a fixed curve $E$'s own reduction
+type, but as a \textbf{dual auxiliary CM-field \& quadratic-twist root-number parallax} across
+$K_1 = \Q(i)$ ($\Delta = -4$) and $K_2 = \Q(\sqrt{-3})$ ($\Delta = -3$).
+\end{proposal}
+\textbf{Scope \& Justification:}
+\begin{itemize}
+  \item \emph{Clarifying auxiliary splitting vs.\ curve reduction}: $E_{\mathrm{lem}}$ and
+    $E_{\mathrm{eq}}^{\min}$ have different $L$-functions. For an arbitrary target curve $E/\Q$,
+    switching between $\chi_4$ and $\chi_3$ does not toggle whether $E$ itself is ordinary at $p$;
+    rather, because $\gcd(64, 27) = 1$, at \emph{every} prime $p \ge 2$ at least one of the two
+    canonical unit-circle CM rings $\{\Z[i], \Z[\omega]\}$ is unramified with a smooth $\Lambda$-ring
+    lift $\psi_p$, while primes $p \equiv 5, 7 \pmod{12}$ split in one auxiliary CM field (supporting
+    Heegner/anticyclotomic constructions) and remain inert in the other.
+  \item \emph{Quadratic-twist root-number rescue}: Base-change isolation
+    $\partial^{[r]}\bigl(L(E,\cdot)L(E\otimes\chi_K,\cdot)\bigr)(1) = \partial^{[r]}L(E,\cdot)(1)\cdot
+    L(E\otimes\chi_K, 1)$ (\texttt{hasseDeriv\_baseChange\_parallax\_isolation}) fails whenever the
+    global root number $\epsilon(E\otimes\chi_K) = -1$ forces $L(E\otimes\chi_K, 1) = 0$. As we verify
+    on \texttt{389a1} in Section~\ref{sec:389a1}, $\chi_4$ ($\Q(i)$) hits $\epsilon = -1$ ($L = 0$),
+    whereas switching to our partner unit-circle character $\chi_3$ ($\Q(\sqrt{-3})$) flips
+    $\epsilon = +1$ and yields $L(E\otimes\chi_3, 1) = 2\,\Omega_{E_{-3}} \ne 0$!
+\end{itemize}
+
+% ----------------------------------------------------------------------------
+\begin{proposal}[Integral Eisenstein-Ideal Annihilation ($\mathcal{I}_{\mathrm{Eis}}$) \& Multi-Prime B\'ezout Normalization]
+Apply $\mathcal{E}_p := (p + 1)\,\mathrm{id} - T_p \in \mathcal{I}_{\mathrm{Eis}}$ at two auxiliary
+primes $p_1, p_2$ with B\'ezout combination $u_1 \#E(\F_{p_1}) + u_2 \#E(\F_{p_2}) = d$.
+\end{proposal}
+\textbf{Scope \& Justification:} Two distinct divisibility phenomena must be kept separate:
+\begin{enumerate}
+  \item \emph{Global Mazur Eisenstein/torsion primes}: If $E$ admits rational $\ell$-torsion or a
+    rational $\ell$-isogeny ($\ell \in \{2, 3, 5, 7\}$ or Mazur's finite isogeny list), then
+    $\ell \mid \#E(\F_p)$ for \emph{all} good $p$, so $\ell \mid d = \gcd_p \#E(\F_p)$ is a genuine
+    cohomological congruence prime requiring denominator $d$ (explicitly parameterized by $d$ in
+    \texttt{eisensteinIdeal\_annihilation\_and\_bezout\_recovery}).
+  \item \emph{Accidental single-prime mod-$\ell$ traps}: Even when $E(\Q)_{\mathrm{tors}} = 0$ ($d = 1$),
+    a single-prime projector $\mathcal{E}_{p_1}$ multiplies $w_E$ by $\#E(\F_{p_1})$, accidentally
+    vanishing modulo every prime $\ell \mid \#E(\F_{p_1})$ (e.g.\ $\ell = 5$ at $p_1 = 2$ on
+    \texttt{389a1}, where $\#E(\F_2) = 5$). Combining two primes via B\'ezout ($-1\cdot 5 + 1\cdot 6 = 1$
+    at $p_1 = 2, p_2 = 3$ on \texttt{389a1}) eliminates every accidental divisor over $\Z$ (up to any
+    congruence-number index of $w_{\mathrm{Eis}} \oplus w_E$ inside the ambient integral homology).
+\end{enumerate}
+
+% ----------------------------------------------------------------------------
+\begin{proposal}[Localized $\Z_{(p)}$ Rational-Point Buium Jets $J^1(E)$ on Infinite-Order Points $E(\Q)$]
+Extend Buium arithmetic $p$-derivations from integral CM rings to localized rational coordinates
+$\delta_p(x) := (x - x^p)/p \in \Q$ (\texttt{ratBuiumDeriv}) across \emph{all} rational points
+$(x, y) \in E(\Q)$ of any Weierstrass curve $E/\Q$.
+\end{proposal}
+\textbf{Scope \& Justification:} By Siegel's theorem, an elliptic curve has only finitely many
+\emph{integral} points, whereas rank-$r$ BSD lives on infinite-order \emph{rational} points
+$(x, y) = (a/b_x, c/b_y) \in E(\Q)$ whose denominators grow quadratically in the naive height. We prove
+two new general theorems in Lean~4.27:
+\begin{itemize}
+  \item \emph{$\Z_{(p)}$-integrality (\texttt{ratBuiumDeriv\_p\_integral})}: For every prime $p$ and
+    every $x = a/b \in \Q$ with $p \nmid b$ ($P$ not reducing to $\mathcal{O} \bmod p$), Fermat's
+    little theorem implies $\delta_p(a/b) = \frac{a b^{p-1} - a^p}{p\,b^p} \in \Z_{(p)}$ is
+    strictly $p$-integral!
+  \item \emph{Universal Weierstrass prolongation (\texttt{weierstrass\_ratBuiumDeriv\_first\_jet\_equation})}:
+    Every rational point $(x, y) \in E(\Q)$ on $y^2 + a_1 xy + a_3 y = x^3 + a_2 x^2 + a_4 x + a_6$
+    satisfies the exact characteristic-$0$ arithmetic $1$-jet equation with zero truncation error.
+  \item \emph{Local vs.\ global role}: As our collaborator rightly emphasized, $r$ jet derivatives at
+    \emph{one} prime $p$ furnish $r$ local $p$-adic differential coordinates---the exact arena of
+    Coleman integration, Perrin--Riou's $p$-adic height, and Kobayashi--Pollack signed Selmer
+    groups---rather than $r$ independent global curve legs.
+\end{itemize}
+
+% ----------------------------------------------------------------------------
+\begin{proposal}[$\Lambda$-Ring Adams Filtration, Cauchy--Binet Wedge Determinant, \& $p$-Adic BSD Gram Test]
+Combine our Borger $\Lambda$-ring Adams operators $\psi_m$ (Yun--Zhang Footnote~5, p.~883) with the
+bilinear Gram rank-$r$ witness (\texttt{bilinearGramMatrix\_isUnit\_det\_implies\_linearIndependent})
+and the $2\mathrm{D}$ Cauchy--Binet / Clifford bivector wedge identity (\texttt{cauchy\_binet\_two\_wedge\_det},
+adapted from \texttt{conway/functionsOneVariable}):
+\[
+  \Bigl(\sum_{x \in W} f(x)^2\Bigr)\Bigl(\sum_{x \in W} g(x)^2\Bigr)
+    - \Bigl(\sum_{x \in W} f(x)g(x)\Bigr)^2
+  \;=\; \frac{1}{2}\sum_{x \in W}\sum_{y \in W}\bigl(f(x)g(y) - f(y)g(x)\bigr)^2.
+\]
+\end{proposal}
+\textbf{Scope \& Justification:} Without Milestone~A's global $r$-leg cycle, the immediately
+executable realization of Addition~6 on a rank-$2$ curve $E/\Q$ is the \textbf{$2 \times 2$ $p$-adic
+height Gram regulator test} against $L_p''(E, 1)$, which we execute below on \texttt{389a1}.
+
+% ============================================================================
+\section{Executed Benchmark on Rank-2 Curve \texttt{389a1}}\label{sec:389a1}
+% ============================================================================
+
+Consider the smallest-conductor rank-$2$ elliptic curve over $\Q$, Cremona label \texttt{389a1}:
+\[
+  E : y^2 + y \;=\; x^3 + x^2 - 2x \qquad
+  \bigl(N_E = 389 \text{ prime},\; r = 2,\; E(\Q)_{\mathrm{tors}} = \{0\},\; \textstyle\prod_q c_q = 1\bigr),
+\]
+with Mordell--Weil generators $P_1 = (-1, 1)$ and $P_2 = (0, -1)$. All algebraic identities at
+$p = 2, 3$ and on rational multiples of $P_1, P_2$ are machine-checked in Lean~4.27
+(\texttt{curve389a1\_bezout\_and\_rational\_jet\_benchmark}); all modular-symbol, analytic $L$-value,
+and $p$-adic height / $p$-adic $L$-series computations were executed in SageMath~10.8.
+
+\subsection{Two-Prime Eisenstein-Ideal B\'ezout Projection on \texorpdfstring{$M_2(389)^+$}{M2(389)+}}
+
+In Lean~4.27, exhaustive enumeration on Mathlib's \texttt{WeierstrassCurve} gives
+$\#E^{\mathrm{aff}}(\F_2) = 4$ ($\#E(\F_2) = 5$, $a_2 = -2$, supersingular) and
+$\#E^{\mathrm{aff}}(\F_3) = 5$ ($\#E(\F_3) = 6$, $a_3 = -2$, ordinary), satisfying the exact B\'ezout
+relation $(-1)\cdot \#E(\F_2) + 1\cdot \#E(\F_3) = -5 + 6 = 1$.
+
+On the full $33$-dimensional $+1$ modular-symbol space $M_2(\Gamma_0(389))^+$ ($\dim S_2^+ = 32$,
+$\dim \mathrm{Eis}^+ = 1$), the integral Eisenstein-ideal B\'ezout operator
+\[
+  \Pi_{\mathrm{Bez}} \;:=\; -\mathcal{E}_2 + \mathcal{E}_3 \;=\; -(3 I - T_2) + (4 I - T_3)
+  \;=\; I + T_2 - T_3 \;\in\; \mathcal{I}_{\mathrm{Eis}}
+\]
+was evaluated directly on the integral Hecke matrices: $\Pi_{\mathrm{Bez}}$ \textbf{identically
+annihilates} the Eisenstein subspace ($\Pi_{\mathrm{Bez}}\big|_{\mathrm{Eis}^+} = 0$) while acting as
+the \textbf{exact identity $+1$} on the $1$-dimensional $E$-isotypic modular-symbol eigenline
+($\mathcal{E}_2\big|_E = 5$, $\mathcal{E}_3\big|_E = 6$, $(-\mathcal{E}_2 + \mathcal{E}_3)\big|_E = 1$),
+eliminating the single-prime mod-$5$ (at $p = 2$) and mod-$2, 3$ (at $p = 3$) multipliers over $\Z$.
+
+\subsection{Quadratic-Twist Root-Number Parallax: \texorpdfstring{$\chi_4$}{chi4} Vanishes, \texorpdfstring{$\chi_3$}{chi3} Rescues!}
+
+Archimedean evaluation on \texttt{389a1} gives $L''(E, 1) = 1.5186330005768536$, real period
+$\Omega_E = 4.980425121710109$, and N\'eron--Tate regulator $\Reg_\infty(E) = 0.1524601779431437$,
+confirming $\frac{1}{2}L''(E, 1)/(\Omega_E \Reg_\infty(E)) = 1.000000000000000 = \#\Sha(E/\Q)_{\mathrm{an}}$.
+Table~\ref{tab:twist-parallax} records what happens when we base-change \texttt{389a1} across our
+unit-circle CM fields and real quadratic companions:
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+\textbf{Character / Field} & $D$ & $N(E \otimes \chi_D)$ & $\epsilon(E \otimes \chi_D)$ & $L(E \otimes \chi_D, 1)$ & $L(E \otimes \chi_D, 1)/\Omega_{E_D}$ \\
+\midrule
+$\chi_4$, $K_1 = \Q(i)$ ($j = 1728$)         & $-4$  & $6224$  & $-1$ & $0$              & $0$ (\textbf{forced zero}; $\ord \ge 3$) \\
+$\chi_3$, $K_2 = \Q(\sqrt{-3})$ ($j = 0$)    & $-3$  & $3501$  & $+1$ & $4.553533171049$ & $2$ (\textbf{nonvanishing rescue!}) \\
+$\chi_{12}$, $F = \Q(\sqrt{3})$ (real subf.) & $+12$ & $56016$ & $-1$ & $0$              & $0$ (root-number zero) \\
+$\chi_{-7}$, $\Q(\sqrt{-7})$                 & $-7$  & $19061$ & $-1$ & $0$              & $0$ (root-number zero) \\
+$\chi_5$, $\Q(\sqrt{5})$                     & $+5$  & $9725$  & $+1$ & $8.909255303193$ & $4$ (nonvanishing real twist) \\
+\bottomrule
+\end{tabular}
+\caption{Live quadratic-twist root-number parallax on \texttt{389a1}: base-changing to $\Q(i)$ alone
+fails ($\epsilon = -1$, $L(E \otimes \chi_4, 1) = 0$), whereas switching to the partner unit-circle
+CM field $\Q(\sqrt{-3})$ flips $\epsilon = +1$ and isolates $\frac{1}{2}L''(E,1)$ cleanly with
+$L(E \otimes \chi_3, 1)/\Omega_{E_{-3}} = 2$.}
+\label{tab:twist-parallax}
+\end{table}
+
+\subsection{\texorpdfstring{$2 \times 2$ $p$}{2x2 p}-Adic Height Regulator vs.\ \texorpdfstring{$L_p''(E, 1)$}{Lp''(E, 1)} Across All Four Mod-\texorpdfstring{$12$}{12} Classes}
+
+Choosing one prime from each residue class in $(\Z/12\Z)^\times$---$p = 5 \equiv 5$, $p = 7 \equiv 7$,
+$p = 11 \equiv 11$, and $p = 13 \equiv 1 \pmod{12}$ (all good ordinary for \texttt{389a1})---we
+computed the $2 \times 2$ Mazur--Tate--Teitelbaum $p$-adic height matrix
+$H_{ij}^{(p)} = \langle P_i, P_j \rangle_p$, its Gram determinant $\Reg_p(E) = \det H^{(p)}$, and the
+cyclotomic $p$-adic $L$-series $L_p(E, T) = c_0 + c_1 T + c_2 T^2 + \cdots$ in $\Z_p[[T]]$
+($T = \gamma - 1$, $\gamma = 1 + p$, $e_p = (1 - \alpha_p^{-1})^2$):
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{@{}rrrlll@{}}
+\toprule
+$p$ ($p \bmod 12$) & $a_p$ & $\#E(\F_p)$ & $2 \times 2$ $p$-Adic Gram Regulator $\Reg_p(E)$ & $c_2 = \tfrac{1}{2}L_p''(E, 0)$ & $\dfrac{c_2\,(\log_p(1+p))^2}{e_p\,\Reg_p(E)}$ \\
+\midrule
+$5$ ($5 \bmod 12$)   & $-3$ & $9$  & $5^2 + 2\cdot 5^3 + 2\cdot 5^4 + 4\cdot 5^5 + O(5^6)$       & $4 + 4\cdot 5 + O(5^2)$   & $1 + O(5^2)$ \\
+$7$ ($7 \bmod 12$)   & $-5$ & $13$ & $6\cdot 7^2 + 3\cdot 7^4 + 2\cdot 7^5 + O(7^6)$             & $5 + 4\cdot 7 + O(7^2)$   & $1 + O(7^2)$ \\
+$11$ ($11 \bmod 12$) & $-4$ & $16$ & $4\cdot 11^2 + 7\cdot 11^3 + 6\cdot 11^4 + 11^5 + O(11^6)$  & $9 + 3\cdot 11 + O(11^2)$ & $1 + O(11^2)$ \\
+$13$ ($1 \bmod 12$)  & $-3$ & $17$ & $9\cdot 13^2 + 12\cdot 13^3 + 10\cdot 13^4 + O(13^5)$       & $3 + 6\cdot 13 + O(13^2)$ & $1 + O(13^2)$ \\
+\bottomrule
+\end{tabular}
+\caption{Executed $2 \times 2$ $p$-adic height Gram test on \texttt{389a1} across all four mod-$12$
+prime classes: at every prime, $c_0 = 0$, $c_1 = 0$, $c_2 \in \Z_p^\times$, $\Reg_p(E) \in p^2 \Z_p^\times$
+is nondegenerate (certifying $\mathrm{rank}_{\Z} E(\Q) \ge 2$ via Proposal~6), and the normalized
+$p$-adic BSD ratio equals $1 = \#\Sha(\text{\texttt{389a1}})$.}
+\label{tab:padic-bsd}
+\end{table}
+
+\subsection{Localized \texorpdfstring{$\Z_{(p)}$}{Z(p)} Buium \texorpdfstring{$1$}{1}-Jets on Non-Integral Rational Multiples}
+
+Evaluating $\delta_p(x) = (x - x^p)/p$ on non-integral Mordell--Weil combinations confirms exact
+$\Z_{(p)}$-integrality and zero prolongation residual on $J^1(\text{\texttt{389a1}})$ whenever
+$p \nmid \mathrm{den}(P)$:
+\begin{itemize}
+  \item $2 P_1 = \bigl(\tfrac{10}{9}, -\tfrac{35}{27}\bigr)$ (checked in Lean~4.27 \& Sage): at $p = 5$,
+    $(\delta_5 x, \delta_5 y) = \bigl(-\tfrac{6878}{59049}, \tfrac{6784288}{14348907}\bigr) \in \Z_{(5)}^2$;
+    at $p = 7$, $(\delta_7 x, \delta_7 y) = \bigl(-\tfrac{669370}{4782969},
+    \tfrac{7254225680}{10460353203}\bigr) \in \Z_{(7)}^2$ ($59049 = 3^{10}$, $4782969 = 3^{14}$).
+  \item $3 P_2 = \bigl(-\tfrac{11}{9}, -\tfrac{55}{27}\bigr)$ at $p = 5$:
+    $(\delta_5 x, \delta_5 y) = \bigl(\tfrac{17776}{59049}, \tfrac{94811024}{14348907}\bigr) \in \Z_{(5)}^2$,
+    prolongation residual $0$.
+  \item $2 P_1 + P_2 = \bigl(-\tfrac{51}{25}, -\tfrac{68}{125}\bigr)$ ($5 \mid \mathrm{den}$, so
+    reduces to $\mathcal{O} \bmod 5$, smooth at $p = 7$):
+    $(\delta_7 x, \delta_7 y) = \bigl(\tfrac{126422786568}{6103515625},
+    -\tfrac{36096632177724}{476837158203125}\bigr) \in \Z_{(7)}^2$, prolongation residual $0$.
+\end{itemize}
+
+\subsection{The Klein-Four Root-Number Shield \& Four-Class Jacquet--Langlands Brandt Synthesis}
+
+Why did $\chi_4$ fail and $\chi_3$ rescue \texttt{389a1}? For any even-rank modular curve $E/\Q$
+($\epsilon_E = +1$) of conductor $N_E$ coprime to $6$, $\epsilon(E \otimes \chi_D) = \chi_D(-N_E)$.
+Because $\chi_{12}(-N_E) = \chi_4(-N_E)\chi_3(-N_E)$, the triple $(\epsilon_{\chi_4}, \epsilon_{\chi_3},
+\epsilon_{\chi_{12}})$ can \emph{never} be $(-1, -1, -1)$ (\texttt{kleinFour\_biquadratic\_rootNumber\_shield}).
+Moreover, since imaginary quadratic characters satisfy $\chi_D(-1) = -1$, we have the
+\textbf{Jacquet--Langlands split-vs.-inert antithesis}
+(\texttt{jacquetLanglands\_split\_inert\_antithesis\_and\_fourClass\_carriers}):
+$\epsilon(E \otimes \chi_D) = -\chi_D(N_E)$, so classical $X_0(N_E)$ Heegner splitting
+($\chi_D(N_E) = +1$, e.g.\ $389 = (17 + 10i)(17 - 10i)$ in $\Z[i]$) forces $\epsilon = -1$ (creating a
+rank-$1$ anti-invariant twist generator), whereas definite-quaternion inertness ($\chi_D(N_E) = -1$,
+so $K \hookrightarrow B_{N_E,\infty}$ and the corresponding unit-circle CM curve is supersingular
+$\bmod\;N_E$) flips $\epsilon = +1$!
+
+Testing the smallest prime-conductor rank-$2$ elliptic curve in each residue class of $(\Z/12\Z)^\times$
+in SageMath~10.8 confirms \emph{both} nonvanishing rescue $L(E \otimes \chi, 1)/\Omega \in \{2, 4\}$ and
+exact equality between the definite-quaternion Brandt Petersson norm
+$\langle v_E, v_E \rangle_{\mathrm{Brandt}} = \sum_i w_i v_{E,i}^2$ and the modular degree
+$\deg(\phi_E)$ (controlling the integral congruence-number denominator):
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}llrrccrrrl@{}}
+\toprule
+$N \bmod 12$ & \textbf{Curve} & $\dim B_N$ & $\deg\phi$ & $j\!=\!1728$ & $j\!=\!0$ & $\langle v_E,v_E\rangle_w$ & $\frac{L_{\chi_4}}{\Omega}$ & $\frac{L_{\chi_3}}{\Omega}$ & $\frac{L_{\chi_{12}}}{\Omega}$ (\textbf{Rescuer}) \\
+\midrule
+$1 \pmod{12}$  & \texttt{433a1} & $36$ & $28$ & ---   & ---   & $28$ & $0$ & $0$ & $4$ ($\chi_{12}$, $\Q(\sqrt{3})$) \\
+$5 \pmod{12}$  & \texttt{389a1} & $33$ & $40$ & ---   & s.s.\ & $40$ & $0$ & $2$ & $0$ ($\chi_3$, $\Q(\sqrt{-3})$) \\
+$7 \pmod{12}$  & \texttt{571b1} & $48$ & $48$ & s.s.\ & ---   & $48$ & $4$ & $0$ & $0$ ($\chi_4$, $\Q(i)$) \\
+$11 \pmod{12}$ & \texttt{563a1} & $48$ & $52$ & s.s.\ & s.s.\ & $52$ & $4$ & $4$ & $4$ (all $\{\chi_4,\chi_3,\chi_{12}\}$) \\
+\bottomrule
+\end{tabular}
+\caption{Four-class prime-conductor rank-$2$ verification: presence of $j = 1728$ ($w = 2$) or $j = 0$
+($w = 3$) as a supersingular CM ideal class in $\mathrm{BrandtModule}(N)$ ($B_{N,\infty}$) matches which
+imaginary CM twist achieves $L(E \otimes \chi, 1) \ne 0$, while $\chi_{12}$ rescues $1 \pmod{12}$ and
+$\langle v_E, v_E \rangle_{\mathrm{Brandt}} = \deg(\phi_E)$ holds identically across all four classes.}
+\label{tab:four-class-brandt}
+\end{table}
+
+Finally, over the biquadratic field $\Q(\zeta_{12}) = \Q(i, \sqrt{-3})$, \texttt{389a1} splits into
+four orthogonal $\mathrm{Gal}(\Q(\zeta_{12})/\Q) \cong (\Z/2\Z)^2$ sectors of total Mordell--Weil rank
+$2 + 1 + 0 + 1 = 4$: rational $E(\Q) = \langle (-1,1), (0,-1) \rangle$ ($\Reg_\infty = 0.152460$),
+Gaussian anti-invariant $E^{(-4)}(\Q) = \langle (12, 33) \rangle$ ($\hat{h} = 2.706922 =
+L'(E^{(-4)},1)/\Omega_{E_{-4}}$), rank-$0$ Eisenstein sector $E^{(-3)}$ ($L/\Omega = 2$), and
+real-quadratic anti-invariant $E^{(12)}(\Q) = \langle (-7, 61) \rangle$ ($\hat{h} = 3.148034 =
+\frac{1}{2}L'(E^{(12)},1)/\Omega_{E_{12}}$). Although $(12, 33)$ and $(-7, 61)$ have zero ordinary
+$\Q(i)$-trace, \texttt{biquadratic\_galois\_sector\_decomposition\_and\_independence} proves in
+Lean~4.27 that they extend $P_1, P_2$ to a $\Z$-linearly independent rank-$4$ basis over $\Q(\zeta_{12})$.
+
+% ============================================================================
+\section{Transparent Ledger: Exact Lean-4.27 Theorems vs.\ Open BSD Milestones}
+% ============================================================================
+
+Following our collaborator's recommendation, Table~\ref{tab:status} states \emph{precisely} what is
+machine-verified in Lean~4.27 (zero \texttt{sorry}/\texttt{admit}, only standard axioms
+\texttt{[propext, Classical.choice, Quot.sound]}) alongside what remains open to reach BSD over $\Q$.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+\toprule
+\textbf{Architectural Layer} & \textbf{Exact Statement Proved in Lean~4.27 (\texttt{RankTwoParallaxShtukaBSD})} & \textbf{Bridge Needed for Full BSD Over $\Q$} \\
+\midrule
+$\Mat_2(\Z)$ CM parallax \& $\GL_2$ invariance &
+  $\langle J_4, \Omega_3 \rangle = \SL_2(\Z)$; $(I_2, J_4, \Omega_3, J_4\Omega_3) \simeq_{\Z} \Mat_2(\Z)$;
+  companion identity~\eqref{eq:frob-parallax}; basis-free conjugation invariance of $\tr$, $\det$,
+  $\det(I_2 - \Phi)$ &
+  Global $\GL_2$ Hecke projection of number-field shtuka cycles onto $f_E$ \\
+Supersingular quaternion orders &
+  No-go $M J_4 = -J_4 M \implies M^2 \ne -p I_2$ in $\Mat_2(\R)$; $\HH[\Z,-1,-p]$ ($p \equiv 3 \bmod 4$)
+  and $\HH[\Z,-1,1,-p]$ ($p \equiv 2 \bmod 3$ incl.\ $p=2$) with $\nrd(\varphi-1) = p+1 = \#E(\F_p)$
+  on Mathlib \texttt{WeierstrassCurve}s; Hurwitz units in $B_{2,\infty}$ &
+  Definite-quaternion Gross--Zagier / Waldspurger level-lowering bridge for $r \ge 2$ \\
+Conductor-$12$ characters, $L$-functions, \& wedge &
+  Mod-$12$ orthogonality; entire analytic continuation (\texttt{Differentiable~$\C$}) of Mathlib
+  \texttt{LFunction}s for $\chi_3, \chi_{12}$; $\Q(\zeta_{12})$ Euler factor identity; $2\mathrm{D}$
+  Cauchy--Binet wedge identity &
+  Automorphic nonvanishing $L(E \otimes \chi_K, 1) \ne 0$ for arbitrary rank-$r$ $E/\Q$ \\
+Balanced $r$-leg sums \& $(d - 2|S|)^r$ hypercube &
+  Origin invariance ($\sum \mu_i = 0$); abelian single-torus fiber count $\#E(\F_p)$; $\Z[i] \to \Z^2$
+  linear pushforward; hypercube flip spectrum $T_d^{[r]}\chi_S = (d - 2|S|)^r\chi_S$ &
+  \textbf{Open Milestone A}: Non-collapsing $r$-leg cycle map $(X_{\mathrm{FF}})^r \to \wedge^r E(K)_{\Q}$ \\
+Eisenstein ideal, B\'ezout, \& Brandt modular degree &
+  Module identity $(u_1\mathcal{E}_{p_1} + u_2\mathcal{E}_{p_2})(w_{\mathrm{Eis}} + w_E) = d\,w_E$;
+  exact check $(-1)\#E(\F_2) + 1\#E(\F_3) = 1$ on \texttt{389a1}; Brandt cuspidal orthogonality,
+  Eichler mass, and $\langle v_E, v_E \rangle_w = 40 = \deg\phi_{\text{\texttt{389a1}}}$ &
+  General level-$N$ Ribet--Takahashi congruence-prime control for non-prime conductors \\
+Klein-four root shield \& $4$-sector Galois synthesis &
+  $(\epsilon_{\chi_4}, \epsilon_{\chi_3}, \epsilon_{\chi_{12}}) \ne (-1,-1,-1)$ for $\gcd(N_E,6)=1$;
+  $\GL_2$ split vs.\ $B_{N,\infty}$ inert antithesis; zero-trace anti-invariant $\Z$-linear
+  independence ($2+1+0+1=4$ on \texttt{389a1}) &
+  BDP / Darmon--Rotger $p$-adic cycle map manufacturing $P_1 \wedge P_2 \in \wedge^2 E(\Q)$ without search \\
+Localized $\Z_{(p)}$ Buium $1$-jets on $E(\Q)$ &
+  All-primes CM jets $J^1(E_{\mathrm{lem}})$, $J^1(E_{\mathrm{eq}}^{\min})$; $\Z_{(p)}$-integrality of
+  $\delta_p(a/b)$ ($p \nmid b$); universal Weierstrass prolongation for all $(x,y) \in E(\Q)$ incl.\
+  $2P_1 \in \text{\texttt{389a1}}(\Q)$ &
+  \textbf{Open Milestone B}: Number-field / $p$-adic height Gross--Zagier formula for $r \ge 2$ \\
+Hasse Taylor isolation \& Gram rank-$r$ witness &
+  Polynomial Hasse-Leibniz isolation $\partial^{[r]}(fg)(s_0) = \partial^{[r]}f(s_0)g(s_0)$;
+  $\det B(z_i, z_j) \in K^\times \implies \text{$K$-linear independence}$ (executed $p$-adically on
+  \texttt{389a1}) &
+  \textbf{Open Milestones C \& D}: Signed Selmer bound $\#\Sha(E/\Q) < \infty$ \& exact BSD constant \\
+\bottomrule
+\end{tabular}
+\caption{Exact separation between machine-verified Lean~4.27 theorems and open BSD milestones.}
+\label{tab:status}
+\end{table}
+
+\end{document}
