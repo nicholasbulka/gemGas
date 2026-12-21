@@ -1,5 +1,8 @@
 # Intrinsic Shtuka, CM Period Tori & Borger `𝔽₁` (`Λ`-Ring) Multiplicity (Lean 4.27)
 
+see https://nicholasbulka.com/absolute-shtuka-candidate 
+
+
 Placeholder-free Lean 4.27 (`_candidate.lean` standard) formalization of the intrinsic
 Absolute Shtuka framework on `g(z) = e^z / z`, the unit-circle CM elliptic curves
 (`v^2 = u^3 - u` at `λ = -1` and `v^2 = u^3 ± 1` at `λ = e^(±i π / 3)`), Cayley & Pólya rooted
