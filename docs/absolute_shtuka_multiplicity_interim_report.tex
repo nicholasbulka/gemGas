@@ -32,7 +32,7 @@
 and Borger's $\F_1$ ($\Lambda$-Ring) Lift of Lambert $W$}
 \author{Interim Project Report --- \texttt{geminiLean / ShtukaMultiplicity}\\
 \small Placeholder-Free Lean 4.27 Formalization Built on \texttt{F1.ThetaLinkModel} and \texttt{Mathlib}}
-\date{December 15, 2026}
+\date{December 16, 2026}
 
 \begin{document}
 \sloppy
@@ -47,10 +47,12 @@ function $\zeta_{\Q(i)}(s) = \zeta(s)\,\beta(s) = \zeta(0,s)\cdot 4^{-s}\bigl(\z
 \texttt{2d282f3}), the active frontier is formulated entirely in native Absolute Shtuka, complex-multiplication
 (CM) period-torus, rooted-tree, and Borger $\F_1$ ($\Lambda$-ring) terms, with zero
 arithmetic-tensor network vocabulary and zero external auxiliary-radix-$q$ constructions.
-We summarize all unconditionally proved theorems across the sixteen RH/multiplicity active-frontier
-Lean~4.27 modules (193 audited RH/multiplicity declarations; 24 active-frontier modules total in
-\texttt{ShtukaMultiplicity/} including the seven companion rank-2 parallax BSD modules and the
-twin-prime martingale comparator), including the unconditional discharge of both the
+We summarize all unconditionally proved theorems across the twenty-four RH/multiplicity active-frontier
+Lean~4.27 modules (288 audited active-frontier declarations; 39 active-frontier modules total in
+\texttt{ShtukaMultiplicity/} including the eleven companion rank-2 parallax, parametric CM, analytic Hecke,
+\& non-CM cubic $2$-Selmer BSD modules and the four twin-prime martingale / Mertens--Selberg /
+unsieved-resolvent / Ces\`aro--Maynard simplex modules),
+including the unconditional discharge of both the
 coupled Dedekind--Hurwitz ($\zeta_{\Q(i)} = \zeta\cdot\beta$) and decoupled standalone $\beta$-GRH
 and $\zeta$-RH prime-oscillation reductions, the closed-form $X$-axis conjugate-symmetric two-leg
 simplex determinant with simultaneous all-odd-primes CM $\Lambda$-ring divisibility, native
@@ -62,14 +64,34 @@ uniqueness and one-slot cancellation), the assembled CM-shtuka carry-tower multi
 (unit-free $\Z[i]$ $\alpha^j$-rounding $\|r\|_{\C} \le q^{j/2}/\sqrt{2}$, dual-modulus
 keep/correction auxiliary-shift \& one-slot window annihilation, Legendre--Fenchel exponential
 binomial activation decay, and shared-carry $H$-vs.-$J$ reducers), the \textbf{unconditional
-discharge of Input~1 (Scale-Shell Extraction)} via Landau's non-negative Mellin real-axis propagation
-and $(q^w - 1)$ double-pole cancellation---paired with a formal GRH non-vacuity sandwich---and the
-\textbf{first-principles Input~2 submodular Arakelov, residue-tower, Hall unfolding, and three-stage
-Frobenius cascade engines} ($\Z/q^j\Z \simeq \Z[i]/(\alpha^j)$, characteristic-independent zero-share
-rank $= |G|$, rectangular Hermitian Gram--Hadamard + Cauchy--Binet minor filtration, closed-form
-aperture $\Delta = \tfrac{1}{2}(\tfrac{3}{\sqrt{10}}-\tfrac{2}{\sqrt{5}}) > \tfrac{1}{38}$, Hall
-full-row-rank $A(\sigma_v A)^{\mathsf{T}} = v v^{\mathsf{T}}$ matchings, convex carry extrapolation,
-three-share $\Z[i]$ carry box entropy, and $O((m\ln m)^{-1})$ three-stage cascade suppression).
+discharge of Power-Saving Input~1 (Scale-Shell Extraction)} ($R_0 X^\varepsilon \le q^u\cdot\mathrm{margin}$)
+via Landau's non-negative Mellin real-axis propagation
+and $(q^w - 1)$ double-pole cancellation---paired with a formal GRH non-vacuity sandwich---the
+\textbf{first-principles Input~2 submodular Arakelov, residue-tower, Hall unfolding, three-stage
+Frobenius cascade, and filtered three-block carry-dominance engines} ($\Z/q^j\Z \simeq \Z[i]/(\alpha^j)$,
+characteristic-independent zero-share rank $= |G|$, rectangular Hermitian Gram--Hadamard + Cauchy--Binet
+minor filtration, closed-form aperture $\Delta = \tfrac{1}{2}(\tfrac{3}{\sqrt{10}}-\tfrac{2}{\sqrt{5}}) > \tfrac{1}{38}$,
+Hall full-row-rank $A(\sigma_v A)^{\mathsf{T}} = v v^{\mathsf{T}}$ matchings, Hahn--Banach equivariant
+filtered submodule degree, and unconditional three-block CM carry-schedule error dominance), the
+\textbf{native $\Z[i]$ generalized-Clifford linearization, seesaw arrow-reblocking, and $\alpha^j$-coset-cut
+chain architecture} ($M_4(\Z[i])$ quartic $u^4 - v^4$ \& $M_3(\Z[\omega])$ cubic $u^3 + v^3$
+linearizations, the fixed-field $\Z[i]$ single-step Weyl ceiling $\mu(\Z[i]) = \mu_4$, denominator-free
+$\Z[i]$ seesaw intertwining \& off-diagonal Gram composition, shared-residue non-factorizability, and
+functorial $2m$-step $\alpha^j$-coset-cut chains), and the \textbf{cross-prime Artin--Hasse Bell
+polynomial, mod-$\alpha$ reduction ($0 \le J_q \le H_q$), polylogarithmic-overhead, and $k$-step
+telescoping Euclidean Arakelov chain engine} (wreath-product integrality $P_{p,M}(X) \in \Z[X]$ with
+decoupled valuation $v_q(|P_{p,M}(X)|) = v_q(M!) + s_p(M)v_q(|X|)$ for odd primes $p < q \mid X$ vs.\
+the sharp $(p=2, q=3, n=39)$ parity counterexample, five-law paired $(H_q, J_q)$ cross-characteristic
+transfer, closed-form $(1+\ln X)^K \le C_{\eta,K} X^\eta$ overhead relaxation, and ambient-growing
+telescoping filtration chains paying the initial seed height $\ln H_{\mathrm{seed}}$ only once), and the
+\textbf{unconditional $\Z[i]$ local-to-global rectangular saturation, rooted $d$-ary CM tree Schur halving,
+exact six-way adelic Gram conservation, bilinear $Q$-weighted Isotropic Hermitian Gram Detection,
+multi-CM norm-cone ($a^2 + d b^2$) inert immunity, and universal $\Omega(X^{1/2+\varepsilon})$ growing-rank
+theorems} (eliminating intermediate $C_{\mathrm{sat}}$ factorization hypotheses, proving strict
+rectangular separation of bilinear Gram detectors over linear and mod-$\alpha$ row detectors at
+$A_{13} = [2,3]$ and $A_5 = [1,2]$, proving zero inert and zero large-prime leaks on disjoint
+$r \times 2r$ primitive CM norm-shell blocks vs.\ $4$-column Lagrange leakage, and formally ruling out
+all bounded-rank $r = O(1)$ pointwise shell-detecting ansatzes).
 \end{abstract}
 
 \tableofcontents
@@ -86,13 +108,21 @@ directly onto the Absolute Shtuka associated to the comparison morphism
 and its double cover branched at the special values $\{0, \infty, 1, -1\}$, the lemniscatic CM
 elliptic curve $E : v^2 = u^3 - u$ ($j = 1728$, $\operatorname{End}(E) \cong \Z[i]$).
 
-\begin{center}
-\small
-\renewcommand{\arraystretch}{1.26}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+{\small
+\renewcommand{\arraystretch}{1.24}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
 \toprule
 \textbf{Blueprint Piece} & \textbf{Native Home in the Absolute Shtuka} & \textbf{Lean~4.27 Status} & \textbf{Primary Module} \\
 \midrule
+\endfirsthead
+\toprule
+\textbf{Blueprint Piece} & \textbf{Native Home in the Absolute Shtuka} & \textbf{Lean~4.27 Status} & \textbf{Primary Module} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
 1. Adelic / Arakelov conservation law &
   Product-formula slope bound $\sum_{p \in S} v_p(|\Norm(\gamma)|)\ln p \le 2\ln\|\gamma\|_{\C}$
   on $\Z[i] \setminus \{0\}$ &
@@ -125,25 +155,41 @@ elliptic curve $E : v^2 = u^3 - u$ ($j = 1728$, $\operatorname{End}(E) \cong \Z[
   $(D^{(i)}b_m)(M)=0$ ($1 \le i < m$) &
   \textbf{Proved} &
   \texttt{Conjugate\-Simplex\-Belyi\-Multiplicity} \\
-5c. \emph{Scale-shell extraction (Input 1)} \& GRH sandwich &
+5c. \emph{Power-saving scale-shell extraction (Input 1)} \& GRH sandwich &
   Off-line zero $\Longrightarrow$ pure split-prime shell family $q^u \le X^{1/2-\varepsilon}$,
-  $q^u\cdot\mathrm{margin} \ge R_0$; GRH split-prime cancellation $\Longrightarrow$ family false &
+  $q^u\cdot\mathrm{margin} \ge \max(R_0,1) X^\varepsilon$; GRH split-prime cancellation $\Longrightarrow$ family false &
   \textbf{Proved} &
-  \texttt{Frobenius\-Shell\-Arakelov} \\
-5d. \emph{Input 2 engines}: residue tower, submodular Arakelov minors, Hall unfolding, \& 3-stage cascade &
+  \texttt{Frobenius\-Shell}, \texttt{ArtinHasse\-Bell} \\
+5d. \emph{Input 2 engines}: residue tower, submodular Arakelov minors, Hall unfolding, \& 3-block carry dominance &
   $\Z/q^j\Z \simeq \Z[i]/(\alpha^j)$; char-free zero-share rank $= |G|$; rectangular Bost--Arakelov
   minors; aperture $\Delta > \tfrac{1}{38}$; Hall $A(\sigma_v A)^{\mathsf{T}} = v v^{\mathsf{T}}$;
-  3-stage cascade $\le C_3/(3 m\ln m)$ &
+  Hahn--Banach filtered degree \& unconditional 3-block carry dominance &
   \textbf{Proved} &
-  \texttt{Arakelov\-Submodular\-Carry} \\
-5e. \emph{Global horizontal} ($m = q^u \le X^{1/2-\varepsilon}$) digit-circuit instantiation &
-  Concrete \texttt{CMDigitCircuit\-TowerData} / \texttt{ArakelovLocal\-Detector\-WindowWitness}
-  single-hypothesis reducers for coupled $\zeta_{\Q(i)}$, standalone $\beta$-GRH, and standalone $\zeta$-RH &
+  \texttt{Arakelov\-Submodular}, \texttt{Filtered\-Shtuka} \\
+5e. \emph{Higher-degree Clifford \& functorial $\Z[i]$ seesaw-reblocking chains} &
+  $M_4(\Z[i])$ quartic $u^4 - v^4$ \& $M_3(\Z[\omega])$ cubic $u^3 + v^3$ Clifford linearizations;
+  fixed-field $\Z[i]$ Weyl ceiling ($\neg(d \mid 4)$); integral seesaw intertwining $Z = [J_a X^\dagger J_b;\, Y]$;
+  shared-residue non-factorizability \& $2m$-step $\alpha^j$-coset-cut chains &
+  \textbf{Proved} &
+  \texttt{Seesaw\-Reblocking\-Chain} \\
+5f. \emph{Cross-prime Artin--Hasse Bell polynomials, mod-$\alpha$ transfer, \& telescoping Arakelov chains} &
+  $P_{p,M}(X) \in \Z[X]$ with decoupled $v_q = v_q(M!) + s_p(M)v_q(|X|)$ ($p < q \mid X$ odd) vs.\ $(2,3,39)$ failure;
+  four-law $H_q$ \& mod-$\alpha$ $0 \le J_q \le H_q$; ambient-growing $k$-step telescoping chains (one-time $\ln H_{\mathrm{seed}}$) &
+  \textbf{Proved} &
+  \texttt{CrossPrime\-ArtinHasse}, \texttt{ModAlpha}, \texttt{ArtinHasse\-Bell} \\
+5g. \emph{Local-to-global saturation, six-way adelic Gram conservation, Isotropic Gram Detection, multi-CM norm cones, \& growing rank} &
+  Unconditional $\Z[i]$ rectangular $A = C_{\mathrm{sat}} M_{\mathrm{sat}}$ saturation; rooted $d$-ary tree $(r/2)\ln d$ Schur halving;
+  exact 6-way adelic Gram identity \& leak ceiling; bilinear $U_p(A Q A^\dagger)V_p$ strictly beating linear $L_p A R_p$;
+  zero inert/large-prime leak on $a^2 + d b^2$ blocks; universal $r > \tfrac{1}{2}X^{1/2+\varepsilon}$ rank bound &
+  \textbf{Proved} &
+  \texttt{ShtukaLocal\-ToGlobal}, \texttt{IsotropicGram\-Shell} \\
+5h. \emph{Global horizontal} ($m = q^u \le X^{1/2-\varepsilon}$) small-prime baseline sharing &
+  Polylog-loss $O((\ln X)^K)$ unfactored \texttt{CMIsotropic\-GramChain\-Witness} \& \texttt{CMRawLocal\-DetectorChain}
+  reducers for standalone $\beta$-GRH and $\zeta$-RH (1 remaining mechanism: sharing the $\tfrac{1}{2}\ln X$ small-prime baseline across $m$ steps) &
   \textbf{Assembled} (1 open input) &
-  \texttt{Arakelov\-Submodular}, \texttt{Frobenius\-Shell} \\
-\bottomrule
-\end{tabular}
-\end{center}
+  \texttt{IsotropicGram\-Shell}, \texttt{ShtukaLocal\-ToGlobal} \\
+\end{longtable}
+}
 
 \paragraph{Architectural hygiene.}
 Every module in the active frontier compiles cleanly under Lean~4.27 with zero warnings, zero
@@ -703,11 +749,219 @@ Input~2 from first principles on $v^2 = u^3 - u$ ($\Z[i]$):
     instantiation across pure split-prime shells $(W, u)$.
 \end{enumerate}
 
+\subsection{Filtered Hahn--Banach Degree, Three-Block Carry Dominance, Generalized Clifford Linearization, and Functorial \texorpdfstring{$\Z[i]$}{Z[i]} Seesaw-Reblocking Chains}
+Modules \texttt{FilteredShtukaDegreeCovolume\_\allowbreak candidate.lean} and
+\texttt{SeesawReblockingChain\_\allowbreak candidate.lean} complete the structural bridge from
+two-point quadratic invariants to multi-step non-factorizable correspondences over fixed $\Q(i)$:
+\begin{enumerate}
+  \item \textbf{Flat Vandermonde ceiling, Hahn--Banach equivariant filtered degree, \& automatic three-block carry dominance}
+    (\texttt{flat\_\allowbreak vandermonde\_\allowbreak gaussianNormBox\_\allowbreak pigeonhole\_\allowbreak det\_\allowbreak zero},
+    \texttt{complex\_\allowbreak block\_\allowbreak gram\_\allowbreak completion\_\allowbreak det\_\allowbreak bound},
+    \texttt{equivariant\_\allowbreak filtered\_\allowbreak degree\_\allowbreak functional\_\allowbreak exists},
+    \texttt{threeBlock\_\allowbreak cmCarry\_\allowbreak schedule\_\allowbreak automatic\_\allowbreak dominance},
+    \texttt{canonicalCMFunctionalPair\_\allowbreak constructs\_\allowbreak digitCircuitTower}):
+    Proves flat $2$D Vandermonde norm-box determinant vanishing ($k > (2\lfloor R\rfloor + 1)^2$)
+    and universal $1/p$ Frobenius slope ceiling, auxiliary-row block-Gram completion
+    $\det([Y; Z][Y; Z]^\dagger) \le \det(Y Y^\dagger)\prod_j \|Z_j\|_2^2$, locally-finite-group
+    equivariant Hahn--Banach filtered degree existence (validated on $\F_q$-subspace codimension),
+    closed-form symmetric-jet hyperbolic pressure $\int_u^B \frac{s-u}{4\sinh^2(s/2)}\,ds$, and
+    \textbf{unconditional discharge} of \texttt{CMDigitCircuitTowerData.aperture\_gain\_dominates}
+    on the canonical three-block precision schedule ($[m, 2m^2 - L_{\mathrm{tail}})$ at $m^6$ and
+    $[2m^2 - L_{\mathrm{tail}}, 2m^2)$ at $L_{\mathrm{tail}}^4$).
+  \item \textbf{Higher-degree generalized-Clifford linearizations ($Cl_4$ on $\Z[i]$, $Cl_3$ on $\Z[\omega]$) vs.\ the fixed-field $\Z[i]$ Weyl ceiling}
+    (\texttt{noncomm\_\allowbreak weyl\_\allowbreak cubic\_\allowbreak linearization},
+    \texttt{noncomm\_\allowbreak weyl\_\allowbreak quartic\_\allowbreak linearization},
+    \texttt{cmQuarticClifford\_\allowbreak lemniscatic\_\allowbreak linearization},
+    \texttt{cmCubicClifford\_\allowbreak equianharmonic\_\allowbreak linearization},
+    \texttt{gaussianInt\_\allowbreak pow\_\allowbreak eq\_\allowbreak one\_\allowbreak iff\_\allowbreak mem\_\allowbreak mu4},
+    \texttt{no\_\allowbreak primitive\_\allowbreak weyl\_\allowbreak commutation\_\allowbreak over\_\allowbreak gaussianInt}):
+    In any noncommutative $R$-algebra $A$, $Y X = \zeta\, X Y$ with $1 + \zeta + \zeta^2 = 0$
+    implies $(X + Y)^3 = X^3 + Y^3$, while $\zeta^2 = -1$ implies $(X + Y)^4 = X^4 + Y^4$. On the
+    two unit-circle CM rings, explicit integral clock-and-shift generators realize
+    \[
+      (u\,C_4 + v\,S_4')^4 \;=\; (u^4 - v^4)\,I_4 \;\in\; M_4(\Z[i]),
+      \qquad
+      (u\,C_3 + v\,S_3)^3 \;=\; (u^3 + v^3)\,I_3 \;\in\; M_3(\Z[\omega]),
+    \]
+    linearizing the lemniscatic radical $1 - u^4$ ($j = 1728$) and the equianharmonic cubic
+    $u^3 + 1$ ($j = 0$) with zero cross-terms. Simultaneously, classifying all roots of unity in
+    $\Z[i]$ ($\mu(\Z[i]) = \{1, -1, i, -i\}$) proves that for every degree $d \ge 1$ with
+    $d \nmid 4$---in particular \emph{every odd prime $q \ge 3$}, including all split CM primes
+    $q = \Norm(\alpha) \equiv 1 \pmod 4$---no nonsingular $C, S \in M_d(\C)$ satisfy
+    $S C = \zeta\, C S$ for a primitive order-$d$ element $\zeta \in \Z[i]$. Because adjoining
+    $\zeta_m$ would multiply archimedean places by $[\Q(i,\zeta_m):\Q] = \varphi(m)$, achieving
+    growing multiplicity over \emph{fixed} $\Q(i)$ requires functorial multi-step seesaw chaining.
+  \item \textbf{Denominator-free $\Z[i]$-Hermitian seesaw arrow-reblocking \& shared-residue non-factorizability}
+    (\texttt{cmFormAdjoint\_\allowbreak involutive\_\allowbreak and\_\allowbreak mul},
+    \texttt{cmSeesawReblockEquiv},
+    \texttt{cmSeesawReblock\_\allowbreak intertwines\_\allowbreak and\_\allowbreak gram\_\allowbreak blocks},
+    \texttt{cmResidueGluedMatrix\_\allowbreak factorization\_\allowbreak and\_\allowbreak nonFactorizable},
+    \texttt{threeShare\_\allowbreak cubic\_\allowbreak allBipartitions\_\allowbreak full\_\allowbreak cutRank}):
+    With self-inverse sign matrices $J_a^2 = I_a$, $J_b^2 = I_b$ over $\Z[i]$, the integral
+    form-adjoint $X^{\sharp} = J_a X^\dagger J_b$ induces an additive isomorphism
+    \[
+      M_{b \times a}(\Z[i]) \times M_{c \times b}(\Z[i]) \;\xrightarrow{\;\sim\;}\;
+      M_{(a \oplus c) \times b}(\Z[i]), \qquad
+      (X, Y) \;\longmapsto\; Z \;=\; \begin{bmatrix} J_a X^\dagger J_b \\ Y \end{bmatrix},
+    \]
+    which converts opposite $J_b$-unitary middle-space actions $(g_W' X, Y g_W)$ into a single right
+    action $Z g_W$ while preserving $(Y g_W)(g_W' X) = Y X$, recovers the composed two-step operator
+    $(Z Z^\dagger)_{c \times a} = (Y J_b X) J_a$ in the off-diagonal Gram block, satisfies the signed
+    seesaw quadratic identity $Z^\dagger J_{-a \oplus c} Z = Y^\dagger J_c Y - J_b(X J_a X^\dagger) J_b$,
+    and conserves complex column-to-row $\ell^2$-norms identically. Across any shared finite residue
+    space $\mathcal{R}$ (such as $\Z[i]/(\alpha^j) \simeq \Z/q^j\Z$), linearly independent edge
+    profiles have exact image rank $|\mathcal{R}|$ over \emph{every} field $\F$ and are provably
+    non-factorizable whenever $|\mathcal{R}| \ge 2$, while every nonempty proper share bipartition
+    $(S \mid S^c)$ retains full cut-rank $|G|$.
+  \item \textbf{Functorial $2m$-step chain pair-regrouping, $\alpha^j$-coset cuts, worked $(q = 5, p = 13)$ seesaw benchmark, \& single-hypothesis reducers}
+    (\texttt{shtukaChainComp\_\allowbreak pairRegroup},
+    \texttt{cmCosetCut\_\allowbreak mult\_\allowbreak isUnit\_\allowbreak mod\_\allowbreak prime\_\allowbreak and\_\allowbreak arch\_\allowbreak bound},
+    \texttt{cmWeightedCutChain\_\allowbreak fixed\_\allowbreak of\_\allowbreak equivariant},
+    \texttt{canonicalCMResidueTowerCut\_\allowbreak card},
+    \texttt{explicit\_\allowbreak twoStep\_\allowbreak cmSeesawReblock\_\allowbreak benchmark},
+    \texttt{cmSeesawReblockedChain\_\allowbreak margin\_\allowbreak bound},
+    \texttt{single\_\allowbreak hypothesis\_\allowbreak cmSeesawChain\_\allowbreak implies\_\allowbreak RH\_\allowbreak and\_\allowbreak betaGRH}):
+    Regroups any $2m$-step module correspondence chain $L_{2m-1}\circ\cdots\circ L_0$ into $m$
+    seesaw-paired double steps $(L_{2i+1}\circ L_{2i})$, proves that $q$-power coset-cut coverage
+    denominators $\mathrm{mult}(t) \mid q^j$ are units in both $\Z/p\Z$ and $\Z[i]/(p)$ at every
+    shell prime $p > q^u$ (zero $p$-adic denominator loss) with archimedean $L^1$ sum $\le |\mathrm{points}|$,
+    certifies an explicit $2$-step $\Z[i]$ seesaw pair at $\alpha_5 = 2 + i$ ($q = 5, p = 13$) with
+    mod-$13$-unit entries, nonzero mod-$(2+i)$ determinant, and unimodularly detected valuation
+    $v_{13}(|\Norm(\det Z_{\mathrm{sub}})|) = 2$, and establishes vacuity-immune single-hypothesis
+    \texttt{CMSeesawReblockedChainWitness} reducers for coupled $\zeta_{\Q(i)}$, standalone
+    $\beta$-GRH, and standalone $\zeta$-RH.
+\end{enumerate}
+
+\subsection{Cross-Prime Artin--Hasse Bell Polynomials, Mod-\texorpdfstring{$\alpha$}{alpha} Reduction (\texorpdfstring{$0 \le J_q \le H_q$}{0 <= J\_q <= H\_q}), Power-Saving Input~1, and Telescoping Euclidean Arakelov Chains}
+Modules \texttt{ArtinHasseCrossPrimeTree\_\allowbreak candidate.lean},
+\texttt{CrossPrimeArtinHasseArakelovDegree\_\allowbreak candidate.lean},
+\texttt{ModAlphaArakelovReduction\_\allowbreak candidate.lean}, and
+\texttt{ArtinHasseBellTelescopingChain\_\allowbreak candidate.lean} connect cross-prime
+Artin--Hasse tree combinatorics directly to the four-law Euclidean Arakelov filtration engine:
+\begin{enumerate}
+  \item \textbf{Four-regime Du--Lagarias / Hankel audit, wreath-product integrality, \& decoupled two-parameter integer Artin--Hasse Bell polynomials $P_{p, M}(X) \in \Z[X]$}
+    (\texttt{duLagarias\_\allowbreak pascal\_\allowbreak blind\_\allowbreak above\_\allowbreak n},
+    \texttt{artinHasse\_\allowbreak oddPrime\_\allowbreak crossPrime\_\allowbreak valuation\_\allowbreak law},
+    \texttt{artinHasse\_\allowbreak evenPrime\_\allowbreak two\_\allowbreak three\_\allowbreak thirtyNine\_\allowbreak counterexample},
+    \texttt{ahWreathDenom\_\allowbreak dvd\_\allowbreak weight\_\allowbreak factorial},
+    \texttt{artinHasseBellPoly\_\allowbreak decoupled\_\allowbreak crossPrime\_\allowbreak valuation},
+    \texttt{artinHasseBellPoly\_\allowbreak cmShell\_\allowbreak repdigit\_\allowbreak peak}):
+    While Du--Lagarias Pascal row products vanish identically on Frobenius shells $\ell > n$ and
+    Cayley mod-$q$ Hankel matrices collapse to rank $\le q(q-1)$, wreath-block multinomial
+    divisibility $(B!)^c c! \mid (c B)!$ proves purely combinatorially that for every base $p \ge 1$
+    and Horner weight $M = \sum_r c_r p^r$, $(p^{\mathrm{ahPowExp}(L)}\prod_r c_r!) \mid M!$ in $\mathbb{N}$
+    with zero rational denominators. The resulting integer Artin--Hasse Bell polynomial
+    $P_{p, M}(X) \in \Z[X]$ recovers the Lagrange tree count $P_{p, n-1}(n) = \tau_p(n) = n!\,t_{p,n}$
+    on the diagonal, satisfies $X^{s_p(M)} \mid P_{p, M}(X)$ in $\Z[X]$, and obeys for every
+    \emph{odd} prime $p \ge 3$ (excluding the certified $p = 2, q = 3, n = 39$ parity collision
+    $v_3(\tau_2(39)) = 21 \ne 20$), every prime $q > p$, every degree $M < p^{\mathrm{len}}$
+    \emph{decoupled from $X$}, and every nonzero $X \in \Z$ with $q \mid X$:
+    \[
+      v_q\bigl(|P_{p, M}(X)|\bigr) \;=\; v_q(M!) \;+\; s_p(M)\,v_q(|X|),
+    \]
+    yielding $v_\ell(|P_{W.q,\,W.q^u-1}(X)|) = u(W.q - 1)\,v_\ell(|X|)$ simultaneously across all
+    shell primes $\ell \in W.\mathrm{primes}$ at the repdigit peak $M = W.q^u - 1 < W.q^u < \ell$.
+  \item \textbf{Four-law Euclidean Arakelov lattice degree \& cross-characteristic mod-$\alpha$ reduction ($0 \le J_q \le H_q$)}
+    (\texttt{euclideanArakelovDegree\_\allowbreak four\_\allowbreak laws},
+    \texttt{modAlpha\_\allowbreak reduction\_\allowbreak divisibility\_\allowbreak and\_\allowbreak degree\_\allowbreak comparison},
+    \texttt{fiveLaw\_\allowbreak paired\_\allowbreak modAlpha\_\allowbreak arakelov\_\allowbreak system}):
+    Equips nonsingular $\Z[i]$ row lattices $M \in M_{r \times L}(\Z[i])$ with the four-law Euclidean
+    Arakelov degree $-\tfrac{1}{2}\ln\det(M_{\C} M_{\C}^\dagger)$ (exact zero-$\ln 2$-loss Schur-complement
+    cut submodularity and Schur $\ell^1$-$\ell^\infty$ correspondence transfer without ambient-$L$
+    penalties) and proves via $(\alpha, \bar{\alpha})$ CRT row factorization that the mod-$\alpha$
+    $\F_q$-codimension degree $J_q(M) = (r - \rho_\alpha(M))\tfrac{\ln q}{2}$ satisfies
+    $0 \le J_q(M) \le H_q(M)$ unconditionally across all nonsingular $\Z[i]$ row lattices.
+  \item \textbf{Unconditional Power-Saving Input~1, polylogarithmic-overhead relaxation, \& $k$-step telescoping Euclidean Arakelov filtration chains}
+    (\texttt{not\_\allowbreak betaGRH\_\allowbreak forces\_\allowbreak powerSaving\_\allowbreak splitPrime\_\allowbreak cmShell\_\allowbreak family},
+    \texttt{not\_\allowbreak zetaRH\_\allowbreak forces\_\allowbreak powerSaving\_\allowbreak splitPrime\_\allowbreak cmShell\_\allowbreak family},
+    \texttt{polylog\_\allowbreak le\_\allowbreak const\_\allowbreak mul\_\allowbreak rpow},
+    \texttt{telescoping\_\allowbreak euclideanArakelov\_\allowbreak chain\_\allowbreak bound},
+    \texttt{polylog\_\allowbreak telescopingArakelovChain\_\allowbreak implies\_\allowbreak standalone\_\allowbreak betaGRH},
+    \texttt{polylog\_\allowbreak telescopingArakelovChain\_\allowbreak implies\_\allowbreak standalone\_\allowbreak zetaRH},
+    \texttt{explicit\_\allowbreak ambientGrowing\_\allowbreak twoStep\_\allowbreak arakelov\_\allowbreak chain\_\allowbreak benchmark}):
+    Retains the polynomial scale gain $\max(R_0, 1)\,W.\mathrm{scaleX}^\varepsilon \le q^u\cdot W.\mathrm{margin}$
+    unconditionally from $\neg\beta\text{-GRH}$ and $\neg\zeta\text{-RH}$, majorizes
+    $(1 + \ln X)^K \le (1 + \max(K,1)/\eta)^K X^\eta$ so arbitrary $O((\ln X)^K)$ overheads remain
+    contradictory, and proves across any $k$-step saturated $\Z[i]$ chain $M_0 \to M_1 \to \cdots \to M_k$
+    of arbitrary growing ambient dimensions $L_0, \dots, L_k$ that intermediate Arakelov degrees
+    cancel identically while the initial seed height $\ln H_{\mathrm{seed}}$ is \emph{paid only once}
+    (certified on an explicit $L = (2 < 3 < 4)$ two-step $\Z[i]$ chain at $p = 13$).
+\end{enumerate}
+
+\subsection{Local-to-Global Rectangular Saturation, Exact Six-Way Adelic Gram Conservation, Isotropic Hermitian Gram Detection, Multi-CM Norm Cones, and Universal \texorpdfstring{$\Omega(X^{1/2+\varepsilon})$}{Omega(X\^(1/2+eps))} Growing Rank}
+Modules \texttt{ShtukaLocal\allowbreak ToGlobal\allowbreak Endgame\_\allowbreak candidate.lean} and
+\texttt{Isotropic\allowbreak Gram\allowbreak Shell\allowbreak Conservation\_\allowbreak candidate.lean} eliminate intermediate
+saturation assumptions, turn the Arakelov upper bound into an \emph{exact six-way prime-factorization
+conservation identity}, upgrade linear row detection to bilinear $Q$-weighted Isotropic Hermitian Gram
+Detection, and prove universal growing-rank and zero-inert-leak structural laws:
+\begin{enumerate}
+  \item \textbf{Unconditional rectangular $\Z[i]$ local-to-global saturation \& rooted $d$-ary CM tree Schur halving}
+    (\texttt{exists\_\allowbreak gl\_\allowbreak gaussianInt\_\allowbreak vecMul\_\allowbreak eq\_\allowbreak single\_\allowbreak gcd},
+    \texttt{gaussianInt\_\allowbreak allPrimes\_\allowbreak rectangular\_\allowbreak localToGlobal\_\allowbreak saturation},
+    \texttt{cmRootedTree\_\allowbreak branch\_\allowbreak and\_\allowbreak coalesce\_\allowbreak schur\_\allowbreak halving},
+    \texttt{rawShtukaChainEval\_\allowbreak arakelov\_\allowbreak and\_\allowbreak localToGlobal\_\allowbreak modAlpha\_\allowbreak bound}):
+    Constructive $\mathrm{GL}_r(\Z[i])$ B\'ezout--Givens elimination extracts a single global
+    factorization $A = C_{\mathrm{sat}} M_{\mathrm{sat}}$ across arbitrary prime packets $S$ while
+    identically preserving $\rho_\alpha(A)$ and $\rho_{\bar{\alpha}}(A)$ at every split base prime
+    $q = \Norm(\alpha) \notin S$. Rooted $d$-ary CM tree branching matrices ($C_{\max} = 1, R_{\max} = d$)
+    halve the per-step Schur operator cost from $r\ln d$ to $\tfrac{r}{2}\ln d$ with zero slack on
+    uniform $d$-ary unit-weight trees, allowing unfactored raw $k$-step chains $M_0 g_0^{\mathsf{T}}\cdots g_{k-1}^{\mathsf{T}}$
+    to pay $\ln H_{\mathrm{seed}}$ once with zero assumed intermediate $C_{\mathrm{sat}}$ factorizations.
+  \item \textbf{Exact six-way adelic Gram conservation identity \& converse leak-tightness ceiling}
+    (\texttt{nat\_\allowbreak log\_\allowbreak eq\_\allowbreak sum\_\allowbreak primeFactors\_\allowbreak padicValNat},
+    \texttt{adelic\_\allowbreak gram\_\allowbreak sixWay\_\allowbreak conservation\_\allowbreak identity},
+    \texttt{adelic\_\allowbreak gram\_\allowbreak leak\_\allowbreak tightness\_\allowbreak ceiling}):
+    Via $\ln G = \sum_{p \in G.\mathrm{primeFactors}} v_p(G)\ln p$ ($G > 0$), the $k$-step archimedean
+    budget decomposes with \emph{exact equality} into six nonnegative shares:
+    \begin{align*}
+      \mathrm{gain}_{\mathrm{det}} + \mathrm{leak}_{\mathrm{undet}} + \mathrm{share}_{\mathrm{base}}
+      + \mathrm{leak}_{\mathrm{inertShell}} + \mathrm{leak}_{\mathrm{outOfRange}} + \mathrm{slack}_{\mathrm{arch}} \\
+      \;=\; \ln H_{\mathrm{seed}} + \sum_{t=0}^{k-1} \tfrac{1}{2}\ln(R_{\max,t} C_{\max,t}),
+    \end{align*}
+    with $\mathrm{share}_{\mathrm{base}} \ge \frac{(r - \rho_\alpha(A)) + (r - \rho_{\bar{\alpha}}(A))}{2r}\ln q$.
+    Conversely, whenever $|\sum_{p \in S} d_p \ln p - \tfrac{1}{2}\ln q| \le \delta$ and $R_{\max,t} C_{\max,t} \le q$,
+    achieving the $k$-step Dwork shell target forces the sum of all five non-target terms below
+    $\ln H_{\mathrm{seed}} + \mathrm{deficit} + k\delta$.
+  \item \textbf{Bilinear $Q$-weighted Isotropic Hermitian Gram Detection strictly beating linear \& mod-$\alpha$ row detection}
+    (\texttt{weighted\_\allowbreak isotropicGram\_\allowbreak localDetector\_\allowbreak master\_\allowbreak bound},
+    \texttt{linearRowDetector\_\allowbreak induces\_\allowbreak isotropicGramDetector},
+    \texttt{isotropicGram\_\allowbreak strictly\_\allowbreak stronger\_\allowbreak at\_\allowbreak 13\_\allowbreak and\_\allowbreak 5}):
+    For arbitrary column weights $w : \mathrm{Fin}\,L \to \mathbb{N}$, bilinear local Gram detectors
+    $(U_p, V_p)$ satisfying $(p : \Z[i])^{g_{\mathrm{row}}(p,i) + g_{\mathrm{col}}(p,j)} \mid
+    (U_p (A\,\mathrm{diag}(w)\,A^\dagger) V_p)_{i,j}$ yield exact divisibility
+    $\bigl(\prod_{p \in S} p^{\sum_i (g_{\mathrm{row}}(p,i)+g_{\mathrm{col}}(p,i))}\bigr) \mid \det(A\,\mathrm{diag}(w)\,A^\dagger)$
+    with \emph{zero factor-of-2 loss}, canonically subsuming every linear row detector $(L_p, R_p, e)$
+    via $(U_p = L_p, V_p = L_p^\dagger, g_{\mathrm{row}} = g_{\mathrm{col}} = e)$. On primitive
+    rectangular rows $A_{13} = \begin{bmatrix} 2 & 3 \end{bmatrix}$ ($p = 13$) and
+    $A_5 = \begin{bmatrix} 1 & 2 \end{bmatrix}$ ($\alpha_5 = 2+i, q = 5$), \emph{no} coprime linear
+    detector extracts even a single chiral factor $2+3i$ or $2+i$ (and $1 - \rho_{2+i}(A_5) = 0$),
+    whereas Isotropic Gram Detection extracts $100\%$ of $-\deg_{\mathrm{Ar}}$ ($\tfrac{1}{2}\ln 13$ and $\tfrac{1}{2}\ln 5$).
+  \item \textbf{Universal multi-CM norm-cone ($a^2 + d b^2$) inert immunity, disjoint $r \times 2r$ zero-leak shells, \& universal $\Omega(X^{1/2+\varepsilon})$ growing rank}
+    (\texttt{multiCM\_\allowbreak primitive\_\allowbreak norm\_\allowbreak inert\_\allowbreak prime\_\allowbreak exclusion},
+    \texttt{cmDisjointTwoColMatrix\_\allowbreak zero\_\allowbreak inert\_\allowbreak and\_\allowbreak large\_\allowbreak leaks},
+    \texttt{fourCol\_\allowbreak primitive\_\allowbreak inert\_\allowbreak leak\_\allowbreak at\_\allowbreak seven},
+    \texttt{scaleCalibratedCMShtukaWindow\_\allowbreak sum\_\allowbreak log\_\allowbreak gt},
+    \texttt{pointwise\_\allowbreak shell\_\allowbreak detector\_\allowbreak rank\_\allowbreak lower\_\allowbreak bound},
+    \texttt{polylog\_\allowbreak isotropicGramChain\_\allowbreak implies\_\allowbreak RH\_\allowbreak and\_\allowbreak betaGRH}):
+    For every $d \ge 1$, every prime $p$ inert for $-d$ ($\forall t \in \F_p, t^2 \ne -d$), and every
+    coprime pair $(a,b) \in \Z^2$, $p \nmid (a^2 + d b^2)$. Disjoint $r \times 2r$ primitive Gaussian
+    norm-ball matrices ($0 < a_i^2 + b_i^2 \le B$) therefore have \emph{identically zero inert-prime
+    leak} ($v_p(G) = 0$ for all $p \equiv 3 \pmod 4$) and \emph{identically zero large-prime leak}
+    ($v_p(G) = 0$ for all $p > B$, whereas $4$-column primitive $[1,1,1,2]$ leaks into $7 \equiv 3 \pmod 4$),
+    paying a one-time $\approx \tfrac{1}{2}\ln X$ baseline on small split primes $p \le X$. Finally,
+    because $\sum_{p \in W.\mathrm{primes}} \ln p > X(\tfrac{1}{2}\ln q + \mathrm{margin})$, every
+    pointwise shell-detecting witness at $q^u \le X^{1/2-\varepsilon}$ \emph{must} have growing rank
+    $D.\mathrm{dim} > \tfrac{1}{2} X^{1/2+\varepsilon}$ (resp.\ $D.r > \tfrac{1}{4} X^{1/2+\varepsilon}$),
+    isolating the sole remaining Input-2 step in \texttt{CMIsotropicGramChainWitness} to amortizing the
+    one-time $\tfrac{1}{2}\ln X$ small-prime baseline across $m = q^u$ correspondence steps.
+\end{enumerate}
+
 \section{Active-Frontier Lean~4.27 Module Inventory \& Axiom Audit}
 
-All sixteen RH/multiplicity active-frontier modules (together with seven companion rank-2 parallax BSD
-modules documented in \texttt{rank2\_shtuka\_bsd\_parallax\_proposal.pdf} and the twin-prime martingale
-module, for 24 active-frontier modules total) reside in \texttt{ShtukaMultiplicity/} under
+All twenty-four RH/multiplicity active-frontier modules (together with eleven companion rank-2 parallax,
+parametric CM, analytic Hecke, \& non-CM cubic $2$-Selmer BSD modules and four twin-prime martingale /
+Mertens--Selberg / unsieved-resolvent / Ces\`aro--Maynard simplex modules, for 39 active-frontier
+modules total) reside in \texttt{ShtukaMultiplicity/} under
 \texttt{namespace F1.ThetaLinkModel}, build with \texttt{exit code 0} and \texttt{0} warnings, and
 have zero imports of the six archived \texttt{[NON-FRONTIER]} pre-pivot files.
 
@@ -787,6 +1041,42 @@ have zero imports of the six archived \texttt{[NON-FRONTIER]} pre-pivot files.
   minors; aperture $\Delta > 1/38$ \& reflection integrals; Hall $A(\sigma_v A)^{\mathsf{T}} = v v^{\mathsf{T}}$;
   convex carry, $\Z[i]$ carry box, 3-stage cascade, \& digit-circuit reducers &
   Standard 3 / \texttt{propext} \\
+\texttt{FilteredShtuka\-DegreeCovolume} &
+  Flat Vandermonde ceiling; block-Gram completion \& twisted-covolume reducers; Hahn--Banach
+  equivariant filtered degree; symmetric-jet hyperbolic pressure \& Borel--Dwork exchange;
+  unconditional 3-block CM carry dominance &
+  Standard 3 \\
+\texttt{SeesawReblocking\-Chain} &
+  $Cl_4$ ($\Z[i]$, $u^4 - v^4$) \& $Cl_3$ ($\Z[\omega]$, $u^3 + v^3$) Clifford linearizations;
+  fixed-field $\Z[i]$ Weyl ceiling ($\neg(d \mid 4)$); integral seesaw arrow-reblocking \& Gram
+  intertwining; shared-residue non-factorizability; $2m$-step $\alpha^j$-coset-cut chains \& reducers &
+  Standard 3 \\
+\texttt{ArtinHasseCrossPrime\-Tree} &
+  Dieudonn\'e--Dwork $p$-integrality of $E_p, T_p$; Lagrange inversion; $\tau_p(n) \equiv n^{n-1} \pmod{(p-1)!}$;
+  odd-prime cross-base valuation law \& shtuka ordinal conservation &
+  Standard 3 \\
+\texttt{CrossPrimeArtinHasse\-ArakelovDegree} &
+  Du--Lagarias / Cayley / Borel--Dwork Hankel audit; diagonal Artin--Hasse digit-sum valuation law \&
+  $(2,3,39)$ parity counterexample; zero-$\ln 2$ Schur-complement submodularity \& 4-law Euclidean Arakelov degree &
+  Standard 3 \\
+\texttt{ModAlphaArakelov\-Reduction} &
+  $(\alpha, \bar{\alpha})$ CRT row factorization; mod-$\alpha$ Arakelov comparison $0 \le J_q \le H_q$;
+  5-law paired $(H_q, J_q)$ cross-characteristic transfer ($\eta_{\mathrm{cascade}} = 0$) \& mod-$\alpha$ shtuka reducers &
+  Standard 3 \\
+\texttt{ArtinHasseBell\-TelescopingChain} &
+  Wreath-product integrality \& $P_{p,M}(X) \in \Z[X]$ decoupled $(M, X)$ valuation law; Power-Saving
+  Input~1 ($R_0 X^\varepsilon$); $(1+\ln X)^K$ overhead relaxation; ambient-growing $k$-step telescoping Arakelov chains &
+  Standard 3 \\
+\texttt{ShtukaLocalToGlobal\-Endgame} &
+  Constructive $\mathrm{GL}_r(\Z[i])$ B\'ezout--Givens reduction; unconditional rectangular $\Z[i]$
+  local-to-global saturation preserving $\rho_\alpha, \rho_{\bar{\alpha}}$; rooted $d$-ary tree $(r/2)\ln d$ Schur halving;
+  unfactored raw $k$-step chains \& $(13, 17; q=5)$ benchmark &
+  Standard 3 \\
+\texttt{IsotropicGram\-ShellConservation} &
+  Exact 6-way adelic Gram conservation \& leak ceiling; bilinear $Q$-weighted Isotropic Gram Detection
+  strictly beating linear $L_p A R_p$ at $p=13, 5$; multi-CM $a^2 + d b^2$ zero inert/large-prime leak
+  vs.\ $4$-col leak; universal $r > \tfrac{1}{2}X^{1/2+\varepsilon}$ rank bound \& polylog reducers &
+  Standard 3 \\
 \texttt{IntrinsicShtuka\-FrontierBridge} &
   Top-level active-frontier synthesis theorems importing only the intrinsic frontier modules above &
   Standard 3 \\

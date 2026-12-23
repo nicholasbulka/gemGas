@@ -1,0 +1,84 @@
+schema_version: "1.0"
+title: "Unconditional Rank-2 BSD Part I and (1/2, 2) Part II Leading-Term Enclosure for y^2 = x^3 - 17x over Q"
+repository: "https://github.com/nicholasbulka/gemGas"
+date: "2026-12-17"
+lean_toolchain: "leanprover/lean4:v4.27.0"
+
+entry_points:
+  specification_module: "ShtukaMultiplicity.RankTwoBSDCM17Spec_candidate"
+  specification_path: "ShtukaMultiplicity/RankTwoBSDCM17Spec_candidate.lean"
+  specification_imports_only_mathlib: true
+  solution_module: "ShtukaMultiplicity.RankTwoBSDCM17VettingBridge_candidate"
+  solution_path: "ShtukaMultiplicity/RankTwoBSDCM17VettingBridge_candidate.lean"
+  comparator_config: "palomar/comparator.json"
+  comparator_runner: "palomar/run_comparator_audit.sh"
+  target_proposition: "RankTwoBSDCM17Vetting.RankTwoBSDPartOneAndEnclosuresCM17"
+  target_theorem: "RankTwoBSDCM17Vetting.rankTwo_bsd_cm17_vetted"
+  permitted_axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+informal_claim: >
+  For the globally minimal complex-multiplication elliptic curve E_17 : y^2 = x^3 - 17x over Q
+  (discriminant Delta = 314432 = 2^6 * 17^3, conductor N = 9248 = 2^5 * 17^2, LMFDB label 9248.i2):
+  (1) The Mordell-Weil group E_17(Q) is unconditionally isomorphic to (Z / 2Z) x Z^2 (algebraic
+      rank 2, zero finite-generation assumption).
+  (2) The unique entire analytic continuation Lambda(E_17, s) of
+      (sqrt(9248) / (2 * pi))^s * Gamma(s) * sum_{n >= 1} a_n(E_17) * n^{-s}
+      from Re(s) > 2 to C (where a_n(E_17) are uniquely determined by the Hasse-Weil Euler product
+      from finite-field point counts a_p = p + 1 - #E_17(F_p) for all primes p not in {2, 17} and
+      a_2 = a_17 = 0) satisfies Lambda(E_17, 2 - s) = Lambda(E_17, s) and has exact vanishing order
+      ord_{s=1} Lambda(E_17, s) = 2 = rk_Z E_17(Q) (Lambda(1) = Lambda'(1) = 0 and Lambda''(1) > 0),
+      establishing the Birch and Swinnerton-Dyer Conjecture Part I unconditionally for E_17 / Q.
+  (3) With respect to the textbook canonical Neron-Tate height
+      h_hat(P) = lim_{n -> inf} 4^{-n} ln max(|num(x([2^n] P))|, den(x([2^n] P)))
+      and the two-component real Neron period integral
+      Omega_R = int_{-sqrt(17)}^0 dx / sqrt(x^3 - 17x) + int_{sqrt(17)}^inf dx / sqrt(x^3 - 17x),
+      the ratio (L''(E_17, 1) / 2!) / (Omega_R * Reg_NT(E_17/Q)) lies strictly inside (1/2, 2),
+      so #Sha = 1 is the unique natural number compatible with the BSD Part II leading-term formula
+      (given Tamagawa-torsion cancellation c_2 * c_17 / (#E_17(Q)_tors)^2 = 4 / 4 = 1).
+
+definition_audit:
+  elliptic_curve:
+    symbol: "RankTwoBSDCM17Vetting.E17"
+    mathlib_type: "WeierstrassCurve ℚ"
+    equation: "y^2 = x^3 - 17*x ({ a₁ := 0, a₂ := 0, a₃ := 0, a₄ := -17, a₆ := 0 })"
+    mordell_weil_group: "E17.toAffine.Point (Mathlib native WeierstrassCurve.Affine.Point AddCommGroup)"
+  dirichlet_coefficients:
+    symbol: "RankTwoBSDCM17Vetting.IsHasseWeilDirichletCoeffsE17"
+    characterization: >
+      a_0 = 0, a_1 = 1, coprime multiplicativity, a_{2^{k+1}} = a_{17^{k+1}} = 0, and for every
+      prime p not in {2, 17}, a_p = p - #{(x, y) in F_p^2 : y^2 = x^3 - 17x} and
+      a_{p^{k+2}} = a_p * a_{p^{k+1}} - p * a_{p^k}.
+    uniqueness_theorem: "RankTwoBSDCM17Vetting.hasseWeilDirichletCoeffsE17_unique"
+  completed_l_function:
+    symbol: "RankTwoBSDCM17Vetting.IsCompletedHasseWeilLE17"
+    characterization: >
+      Entire on C (Differentiable ℂ Λ) and equal to (sqrt(9248)/(2*pi))^s * Gamma(s) * sum_{n>=1} a_n n^{-s}
+      for all s in C with Re(s) > 2.
+    uniqueness_theorem: "RankTwoBSDCM17Vetting.completedHasseWeilLE17_unique"
+  canonical_height_and_regulator:
+    symbol: "RankTwoBSDCM17Vetting.IsNeronTateHeightE17"
+    characterization: >
+      Pointwise limit as n -> inf of 4^{-n} * ln max(|num(x([2^n] P))|, den(x([2^n] P))), with
+      bilinear pairing (h(P+Q) - h(P) - h(Q))/2 and 2x2 determinant h(P_1)h(P_2) - <P_1, P_2>^2.
+    uniqueness_theorem: "RankTwoBSDCM17Vetting.neronTateHeightE17_unique"
+  real_neron_period:
+    symbol: "RankTwoBSDCM17Vetting.realPeriodIntegralE17"
+    characterization: >
+      Sum of improper Lebesgue integrals of 1 / sqrt(x^3 - 17x) over (-sqrt(17), 0) and (sqrt(17), inf),
+      representing int_{E_17(R)} |dx / (2y)| across both real connected components.
+
+disclosures:
+  proved_unconditionally:
+    - "Global minimality of E_17 : y^2 = x^3 - 17x over Z (Delta = 314432 = 2^6 * 17^3, v_p(Delta) < 12 for all primes p)."
+    - "Unconditional Mordell-Weil group isomorphism E_17(Q) ≃+ (Z/2Z) × Z^2 (algebraic rank 2, saturation index 1, no finite-generation hypothesis)."
+    - "Unconditional 2-primary Tate-Shafarevich vanishing Sha(E_17/Q)[2^inf] = 0 via surjective 2-isogeny Kummer maps and global integer solutions on all 8 quartic 2-coverings."
+    - "All-primes Deuring theorem and Hasse-Weil Euler recurrence for E_17, and entire analytic continuation + functional equation Lambda(2 - s) = Lambda(s) of the completed Hasse-Weil L-function."
+    - "Unconditional Rank-2 BSD Part I for E_17 / Q: ord_{s=1} Lambda(E_17, s) = 2 = rk_Z E_17(Q) (Lambda(1) = 0, Lambda'(1) = 0, Lambda''(1) > 0)."
+    - "Exact identity between the two-component real elliptic integral Omega_R and Gamma(1/4)^2 / (17^(1/4) * sqrt(2*pi)), exact limit agreement with textbook naive logarithmic height, and open-interval enclosure 1/2 < (L''(E_17, 1)/2) / (Omega_R * Reg_NT) < 2 forcing unique shaOrder = 1 over all natural numbers."
+  not_claimed:
+    - "The cohomological Rank-2 BSD Part II equality L''(E_17, 1) / 2! = Omega_R * Reg_NT * (c_2 * c_17 / (#E_tors)^2) * #Sha(E_17/Q) itself is NOT proved unconditionally (no general Gross-Zagier / p-adic BSDleading-term theorem exists yet in Mathlib for analytic rank 2)."
+    - "Unconditional finiteness and triviality of the odd-primary Tate-Shafarevich components Sha(E_17/Q)[ell^inf] for odd primes ell >= 3 without assuming the BSD Part II leading-term identity."
+    - "General Rank-2 BSD for arbitrary elliptic curves over Q beyond the specific verified curves (E_17 / Q and E_5 / Q(i))."

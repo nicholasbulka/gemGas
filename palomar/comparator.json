@@ -1,0 +1,12 @@
+{
+  "challenge_module": "RankTwoBSDCM17Challenge",
+  "solution_module": "RankTwoBSDCM17Solution",
+  "theorem_names": [
+    "RankTwoBSDCM17Vetting.rankTwo_bsd_cm17_vetted"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
